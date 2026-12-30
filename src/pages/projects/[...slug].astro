@@ -1,0 +1,191 @@
+---
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectGallery from "../../components/ProjectGallery.astro";
+import ProjectContent from "../../components/ProjectContent.astro";
+import ProjectControlPanel from "../../components/ProjectControlPanel.astro";
+import BackButton from "../../components/BackButton.astro";
+import { listProjects, loadGallery, loadLinks, slugFromEntry } from "../../lib/projects.ts";
+import { showLayoutPanel } from "../../lib/layoutPanel.ts";
+
+/**
+ * One static page per markdown file in `src/content/projects/`. The slug
+ * is the filename sans `.md` (e.g. `01-sample`) so the URL stays stable
+ * and the numeric prefix also controls home-page sort order.
+ */
+export async function getStaticPaths() {
+  const projects = await listProjects();
+  return projects.map((entry) => ({
+    params: { slug: slugFromEntry(entry) },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+
+const { Content } = await render(entry);
+const gallery = loadGallery(entry);
+const links = loadLinks(entry);
+const { title, subtitle, role } = entry.data;
+---
+
+<BaseLayout title={`${title} — Nigel Weiss`}>
+  <BackButton />
+  <ProjectGallery rows={gallery} />
+
+  <ProjectContent title={title} subtitle={subtitle} role={role} links={links}>
+    <Content />
+  </ProjectContent>
+
+  {showLayoutPanel && <ProjectControlPanel />}
+</BaseLayout>
+
+<script>
+  /**
+   * Page-wide mute state shared across every video on the page.
+   *
+   * - Videos start muted (autoplay policies require this).
+   * - Clicking any mute toggle flips the global state and applies it to
+   *   every video + updates every toggle's aria-pressed and icon.
+   * - Only the most-visible video is allowed to produce audio; the rest
+   *   stay muted even when the global state is "unmuted". This avoids
+   *   overlapping audio when multiple videos are on screen.
+   */
+  type Icon = "muted" | "unmuted";
+
+  const STORAGE_KEY = "portfolio-video-unmuted";
+
+  function iconSvg(state: Icon): string {
+    // Minimal speaker icons, inherit currentColor.
+    if (state === "unmuted") {
+      return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>`;
+    }
+    return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>`;
+  }
+
+  function loadUnmuted(): boolean {
+    try {
+      return localStorage.getItem(STORAGE_KEY) === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  function saveUnmuted(value: boolean): void {
+    try {
+      localStorage.setItem(STORAGE_KEY, value ? "1" : "0");
+    } catch {
+      /* ignore */
+    }
+  }
+
+  let pageUnmuted = loadUnmuted();
+  let mostVisibleVideo: HTMLVideoElement | null = null;
+
+  type VideoWithAudioHints = HTMLVideoElement & {
+    mozHasAudio?: boolean;
+    audioTracks?: { length: number };
+    captureStream?: () => MediaStream;
+    mozCaptureStream?: () => MediaStream;
+  };
+
+  function waitForMetadata(video: HTMLVideoElement): Promise<void> {
+    if (video.readyState >= 1) return Promise.resolve();
+    return new Promise((resolve) => {
+      const done = () => resolve();
+      video.addEventListener("loadedmetadata", done, { once: true });
+      video.addEventListener("error", done, { once: true });
+    });
+  }
+
+  /** Best-effort runtime check when the build step could not inspect the file. */
+  async function detectHasAudio(video: HTMLVideoElement): Promise<boolean | null> {
+    if (video.dataset.hasAudio === "true") return true;
+    if (video.dataset.hasAudio === "false") return false;
+    await waitForMetadata(video);
+    const hinted = video as VideoWithAudioHints;
+    if (typeof hinted.mozHasAudio === "boolean") return hinted.mozHasAudio;
+    if (hinted.audioTracks) return hinted.audioTracks.length > 0;
+    try {
+      const capture = hinted.captureStream ?? hinted.mozCaptureStream;
+      if (capture) return capture.call(video).getAudioTracks().length > 0;
+    } catch {
+      /* captureStream can fail before playback starts */
+    }
+    return null;
+  }
+
+  for (const video of document.querySelectorAll<HTMLVideoElement>(".side-media video")) {
+    const hasAudio = await detectHasAudio(video);
+    if (hasAudio === false) {
+      video.dataset.hasAudio = "false";
+      video.parentElement
+        ?.querySelector<HTMLButtonElement>(".side-media__mute")
+        ?.remove();
+    } else if (hasAudio === true) {
+      video.dataset.hasAudio = "true";
+    }
+  }
+
+  const videos = Array.from(
+    document.querySelectorAll<HTMLVideoElement>(".side-media video"),
+  ).filter((video) => video.dataset.hasAudio !== "false");
+  const toggles = Array.from(
+    document.querySelectorAll<HTMLButtonElement>(".side-media__mute"),
+  );
+
+  function syncToggleUi(): void {
+    const icon: Icon = pageUnmuted ? "unmuted" : "muted";
+    for (const btn of toggles) {
+      btn.setAttribute("aria-pressed", pageUnmuted ? "true" : "false");
+      btn.setAttribute("aria-label", pageUnmuted ? "Mute" : "Unmute");
+      const iconEl = btn.querySelector<HTMLElement>(".side-media__mute-icon");
+      if (iconEl) iconEl.innerHTML = iconSvg(icon);
+    }
+  }
+
+  function applyMuteState(): void {
+    for (const video of videos) {
+      const shouldPlayAudio = pageUnmuted && video === mostVisibleVideo;
+      video.muted = !shouldPlayAudio;
+    }
+  }
+
+  // Track the currently-most-visible video so audio follows the viewer.
+  if (videos.length > 0 && "IntersectionObserver" in window) {
+    const ratios = new WeakMap<HTMLVideoElement, number>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          ratios.set(e.target as HTMLVideoElement, e.intersectionRatio);
+        }
+        let best: HTMLVideoElement | null = null;
+        let bestRatio = 0;
+        for (const v of videos) {
+          const r = ratios.get(v) ?? 0;
+          if (r > bestRatio) {
+            bestRatio = r;
+            best = v;
+          }
+        }
+        mostVisibleVideo = best;
+        applyMuteState();
+      },
+      { threshold: [0, 0.25, 0.5, 0.75, 1] },
+    );
+    for (const v of videos) io.observe(v);
+  }
+
+  for (const btn of toggles) {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      pageUnmuted = !pageUnmuted;
+      saveUnmuted(pageUnmuted);
+      syncToggleUi();
+      applyMuteState();
+    });
+  }
+
+  syncToggleUi();
+  applyMuteState();
+</script>

@@ -1,0 +1,185 @@
+---
+import type { GalleryRow, GalleryTile } from "../lib/projects.ts";
+
+interface Props {
+  rows: GalleryRow[];
+}
+
+const { rows } = Astro.props;
+
+/** Video file extensions our renderer handles natively. */
+const VIDEO_EXT = /\.(mp4|webm|mov|m4v|ogv)$/i;
+
+function isVideo(src: string): boolean {
+  return VIDEO_EXT.test(src);
+}
+
+/** Per-tile CSS vars for optional scale and leftover-space fill. */
+function tileStyle(tile: GalleryTile): string | undefined {
+  const parts: string[] = [];
+  if (tile.scale != null) parts.push(`--gallery-scale: ${tile.scale}`);
+  if (tile.fill) parts.push(`--gallery-fill: ${tile.fill}`);
+  return parts.length > 0 ? parts.join("; ") : undefined;
+}
+
+/** True when the media should shrink inside the tile and keep its own aspect ratio. */
+function isScaled(tile: GalleryTile): boolean {
+  return tile.scale != null && tile.scale < 1;
+}
+
+/** Per-row height ratio against `--project-gallery-height`. */
+function rowStyle(height?: number): string | undefined {
+  return height != null ? `--gallery-height-ratio: ${height}` : undefined;
+}
+
+/** Combine optional row and tile inline styles. */
+function joinStyle(...parts: Array<string | undefined>): string | undefined {
+  const style = parts.filter(Boolean).join("; ");
+  return style.length > 0 ? style : undefined;
+}
+---
+
+<section class="project-gallery" aria-label="Project gallery">
+  {
+    rows.map((row) =>
+      row.kind === "full" ? (
+        <figure
+          class:list={[
+            "gallery-tile",
+            "gallery-tile--full",
+            { "gallery-tile--scaled": isScaled(row) },
+          ]}
+          style={joinStyle(rowStyle(row.height), tileStyle(row))}
+        >
+          {isVideo(row.src) ? (
+            <video
+              src={row.src}
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+            />
+          ) : (
+            <img src={row.src} alt="" loading="lazy" />
+          )}
+          <figcaption class="gallery-tile__label">{row.label}</figcaption>
+        </figure>
+      ) : (
+        <div class="gallery-row gallery-row--split" style={rowStyle(row.height)}>
+          <figure
+            class:list={[
+              "gallery-tile",
+              "gallery-tile--half",
+              { "gallery-tile--scaled": isScaled(row.left) },
+            ]}
+            style={tileStyle(row.left)}
+          >
+            {isVideo(row.left.src) ? (
+              <video
+                src={row.left.src}
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              />
+            ) : (
+              <img src={row.left.src} alt="" loading="lazy" />
+            )}
+            <figcaption class="gallery-tile__label">{row.left.label}</figcaption>
+          </figure>
+          <figure
+            class:list={[
+              "gallery-tile",
+              "gallery-tile--half",
+              { "gallery-tile--scaled": isScaled(row.right) },
+            ]}
+            style={tileStyle(row.right)}
+          >
+            {isVideo(row.right.src) ? (
+              <video
+                src={row.right.src}
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+              />
+            ) : (
+              <img src={row.right.src} alt="" loading="lazy" />
+            )}
+            <figcaption class="gallery-tile__label">{row.right.label}</figcaption>
+          </figure>
+        </div>
+      ),
+    )
+  }
+</section>
+
+<style>
+  .project-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: var(--project-gallery-gap);
+    width: 100%;
+  }
+
+  .gallery-row {
+    display: flex;
+    gap: var(--project-gallery-gap);
+  }
+
+  .gallery-tile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    height: calc(var(--project-gallery-height) * var(--gallery-height-ratio, 1));
+    overflow: hidden;
+    background-color: var(--gallery-fill, var(--color-card));
+  }
+
+  .gallery-tile--full {
+    width: 100%;
+  }
+
+  .gallery-tile--half {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .gallery-tile img,
+  .gallery-tile video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Scaled-down media is fitted into a smaller box and shown in full,
+     keeping its own aspect ratio. Leftover space shows the tile fill. */
+  .gallery-tile--scaled img,
+  .gallery-tile--scaled video {
+    width: calc(100% * var(--gallery-scale));
+    height: calc(100% * var(--gallery-scale));
+    object-fit: contain;
+  }
+
+  .gallery-tile__label {
+    position: absolute;
+    left: var(--gallery-label-padding);
+    bottom: var(--gallery-label-padding);
+    font-size: var(--gallery-label-size);
+    font-weight: var(--gallery-label-weight);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gallery-label-color);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .gallery-tile__label[data-label-tone="light"] {
+    color: var(--gallery-label-color-light);
+  }
+</style>

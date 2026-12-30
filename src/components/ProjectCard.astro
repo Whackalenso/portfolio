@@ -1,0 +1,80 @@
+---
+import type { CoverImage } from "../lib/projects.ts";
+
+interface Props {
+  name?: string;
+  href?: string;
+  cover?: CoverImage;
+}
+
+const { name, href, cover } = Astro.props;
+
+const scaled = cover?.scale != null && cover.scale < 1;
+
+const coverStyle = (() => {
+  if (!cover) return undefined;
+  const parts: string[] = [];
+  if (cover.scale != null) parts.push(`--cover-scale: ${cover.scale}`);
+  if (cover.fill) parts.push(`--cover-fill: ${cover.fill}`);
+  return parts.length > 0 ? parts.join("; ") : undefined;
+})();
+---
+
+<a class="project-card" href={href ?? "#"}>
+  <div
+    class:list={["project-card__thumb", { "project-card__thumb--scaled": scaled }]}
+    style={coverStyle}
+  >
+    {cover && <img src={cover.src} alt="" />}
+    {name && <span class="project-card__name">{name}</span>}
+  </div>
+</a>
+
+<style>
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .project-card__thumb {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: var(--card-aspect);
+    width: 100%;
+    background-color: var(--cover-fill, var(--color-card));
+    overflow: hidden;
+  }
+
+  .project-card__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Scaled-down covers keep their own aspect ratio and are shown in full.
+     Leftover space shows the card fill. */
+  .project-card__thumb--scaled img {
+    width: calc(100% * var(--cover-scale));
+    height: calc(100% * var(--cover-scale));
+    object-fit: contain;
+  }
+
+  .project-card__name {
+    position: absolute;
+    left: var(--card-label-padding);
+    bottom: var(--card-label-padding);
+    font-size: var(--card-label-size);
+    font-weight: var(--card-label-weight);
+    line-height: 1;
+    color: var(--card-label-color);
+    letter-spacing: 0.01em;
+    pointer-events: none;
+  }
+
+  .project-card__name[data-label-tone="light"] {
+    color: var(--card-label-color-light);
+  }
+</style>

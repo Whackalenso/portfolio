@@ -1,0 +1,175 @@
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- Tokens ---------- */
+:root {
+  --color-bg: #f4f2ee;
+  --color-fg: #1a1a1a;
+  --color-muted: #6b6b6b;
+  --color-card: #e8e6e1;
+
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+
+  --font-sans:
+    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
+    sans-serif;
+
+  /* Control-panel driven layout vars */
+  --container-max: 640px;
+  --content-padding: 40px;
+  --card-min: 320px;
+  --card-gap: 40px;
+  --card-aspect: 1.1;
+  --wordmark-size: 72px;
+  --header-align: left;
+  --header-justify: flex-start;
+
+  /* Typography vars (header wordmark) */
+  --wordmark-font: "Space Grotesk", "Inter", sans-serif;
+  --wordmark-case: lowercase;
+  --wordmark-weight: 500;
+  --wordmark-tracking: -0.03em;
+
+  /* Overlay labels on project cards */
+  --card-label-size: 13px;
+  --card-label-padding: 16px;
+  --card-label-weight: 400;
+  --card-label-color: var(--color-fg);
+  --card-label-color-light: #ffffff;
+
+  /* ---------- Project page vars ---------- */
+  /* Gallery */
+  --project-gallery-height: 100vh;
+  --project-gallery-gap: 0px;
+  --gallery-label-size: 13px;
+  --gallery-label-padding: 24px;
+  --gallery-label-weight: 400;
+  --gallery-label-color: rgba(26, 26, 26, 0.7);
+  --gallery-label-color-light: #ffffff;
+
+  /* Blog section */
+  --project-blog-align: left; /* left | center */
+  --project-blog-justify: flex-start; /* flex-start | center */
+  --project-blog-top-gap: 6rem; /* space between gallery and blog */
+  --project-blog-max: 700px;
+  --project-blog-padding: 60px;
+  --project-title-size: 48px;
+  --project-title-weight: 500;
+  --project-title-tracking: -0.02em;
+  --project-body-size: 1.0625rem; /* 17px */
+  --project-body-leading: 1.65;
+  --project-meta-gap: 1.5rem; /* space between title block and body */
+  --project-bottom-gap: 8rem;
+
+  /* Blog two-column (text + sidebar) */
+  --project-sidebar-width: 280px;
+  --project-sidebar-gutter: 160px;
+  --project-sidebar-top: 2rem; /* sticky offset from viewport top */
+  --project-side-stack-gap: 70px; /* padding between stacked sidebar images */
+  --project-side-media-scale: 1.5; /* content image scale relative to sidebar */
+  --project-side-media-item-max: 1; /* largest per-image content scale on the page */
+
+  /* Links column */
+  --project-links-width: 160px;
+  --project-links-gutter: 160px;
+  --project-links-gap: 10px;
+  --project-links-top: 2rem;
+  --project-links-align: left;
+  --project-links-align-items: flex-start;
+
+  /* Project back button */
+  --back-size: 44px;
+  --back-radius: 0px;
+  --back-box-opacity: 1;
+  --back-edge-padding: 0px;
+  --back-icon-thickness: 2;
+}
+
+/* ---------- Base ---------- */
+html {
+  font-family: var(--font-sans);
+  color: var(--color-fg);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* ---------- Layout ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--content-padding);
+}
+
+main {
+  padding-bottom: var(--space-2xl);
+}
+
+.home-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.home-shell main {
+  flex: 1 0 auto;
+  padding-bottom: var(--space-lg);
+}
+
+/* ---------- Project grid ---------- */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-min), 1fr));
+  gap: var(--card-gap);
+  margin-top: var(--space-lg);
+}
+
+/* ---------- About ---------- */
+.about {
+  margin-top: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: var(--header-justify);
+  text-align: var(--header-align);
+}
+
+.about p {
+  margin: 0;
+  max-width: 38rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}

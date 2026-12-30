@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice" role="img" aria-label="diagram">
+  <rect width="800" height="1000" fill="#e8e4db"/>
+  <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle"
+        font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif"
+        font-size="64"
+        font-weight="500"
+        letter-spacing="0.02em"
+        fill="#1a1a1a" opacity="0.55">diagram</text>
+  
+</svg>

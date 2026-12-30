@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="detail a">
+  <rect width="1000" height="1200" fill="#ded9ce"/>
+  <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle"
+        font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif"
+        font-size="80"
+        font-weight="500"
+        letter-spacing="0.02em"
+        fill="#1a1a1a" opacity="0.55">detail a</text>
+  
+</svg>

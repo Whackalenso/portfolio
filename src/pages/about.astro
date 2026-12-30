@@ -1,0 +1,25 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import ControlPanel from "../components/ControlPanel.astro";
+import SiteLinks from "../components/SiteLinks.astro";
+import { showLayoutPanel } from "../lib/layoutPanel.ts";
+---
+
+<BaseLayout title="About — Nigel Weiss">
+  <div class="home-shell">
+    <Header current="about" />
+    <main class="container">
+      <section class="about">
+        <p>
+          i am a programmer, tinkerer, and student who is exploring the
+          intersection between technology, art, and music. currently studying
+          electrical engineering & computer sciences at uc berkeley.
+        </p>
+      </section>
+      <SiteLinks variant="about" />
+    </main>
+    <SiteLinks variant="corner" />
+  </div>
+  {showLayoutPanel && <ControlPanel />}
+</BaseLayout>

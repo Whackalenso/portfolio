@@ -1,0 +1,1044 @@
+---
+---
+
+<aside
+  class="control-panel project-control-panel"
+  data-collapsed="false"
+  aria-label="Project page layout controls"
+>
+  <header class="cp-header">
+    <span class="cp-title">Project Layout</span>
+    <button class="cp-toggle" type="button" aria-label="Collapse panel">−</button>
+  </header>
+
+  <div class="cp-body">
+    <!-- ===== Back button ===== -->
+    <div class="cp-section-title">Back button</div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-back-size">
+        Box size <span class="cp-value" data-value-for="back-size">44px</span>
+      </label>
+      <input id="pcp-back-size" type="range" min="24" max="96" step="1" value="44" data-var="--back-size" data-unit="px" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-back-radius">
+        Corner radius <span class="cp-value" data-value-for="back-radius">0px</span>
+      </label>
+      <input id="pcp-back-radius" type="range" min="0" max="48" step="1" value="0" data-var="--back-radius" data-unit="px" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-back-box-opacity">
+        Box visibility <span class="cp-value" data-value-for="back-box-opacity">100%</span>
+      </label>
+      <input id="pcp-back-box-opacity" type="range" min="0" max="100" step="1" value="100" data-var="--back-box-opacity" data-unit="%" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-back-edge-padding">
+        Edge padding <span class="cp-value" data-value-for="back-edge-padding">0px</span>
+      </label>
+      <input id="pcp-back-edge-padding" type="range" min="0" max="80" step="1" value="0" data-var="--back-edge-padding" data-unit="px" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-back-icon-kind">
+        Icon <span class="cp-value" data-value-for="back-icon-kind">Chevron</span>
+      </label>
+      <input id="pcp-back-icon-kind" type="range" min="0" max="1" step="1" value="0" data-back-icon-kind />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-back-icon-style">
+        Icon style <span class="cp-value" data-value-for="back-icon-style">Sharp</span>
+      </label>
+      <input id="pcp-back-icon-style" type="range" min="0" max="5" step="1" value="0" data-back-icon-style />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-back-icon-thickness">
+        Icon thickness <span class="cp-value" data-value-for="back-icon-thickness">2.0</span>
+      </label>
+      <input id="pcp-back-icon-thickness" type="range" min="0.5" max="4" step="0.1" value="2" data-var="--back-icon-thickness" data-unit="" />
+    </div>
+
+    <!-- ===== Blog alignment ===== -->
+    <div class="cp-section-title cp-section-title--spaced">Blog</div>
+
+    <div class="cp-row">
+      <label class="cp-label">Block align</label>
+      <div class="cp-segmented" role="radiogroup" aria-label="Blog block alignment">
+        <button type="button" role="radio" aria-checked="true" data-blog-align="left">Left</button>
+        <button type="button" role="radio" aria-checked="false" data-blog-align="center">Center</button>
+      </div>
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label">Text align</label>
+      <div class="cp-segmented" role="radiogroup" aria-label="Blog text alignment">
+        <button type="button" role="radio" aria-checked="true" data-blog-text="left">Left</button>
+        <button type="button" role="radio" aria-checked="false" data-blog-text="center">Center</button>
+      </div>
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-blog-max">
+        Content width <span class="cp-value" data-value-for="project-blog-max">700px</span>
+      </label>
+      <input id="pcp-blog-max" type="range" min="400" max="1200" step="10" value="700" data-var="--project-blog-max" data-unit="px" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-blog-padding">
+        Side padding <span class="cp-value" data-value-for="project-blog-padding">60px</span>
+      </label>
+      <input id="pcp-blog-padding" type="range" min="0" max="160" step="1" value="60" data-var="--project-blog-padding" data-unit="px" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-title-size">
+        Title size <span class="cp-value" data-value-for="project-title-size">48px</span>
+      </label>
+      <input id="pcp-title-size" type="range" min="20" max="140" step="1" value="48" data-var="--project-title-size" data-unit="px" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-title-weight">
+        Title weight <span class="cp-value" data-value-for="project-title-weight">500</span>
+      </label>
+      <input id="pcp-title-weight" type="range" min="300" max="900" step="50" value="500" data-var="--project-title-weight" data-unit="" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-body-size">
+        Body size <span class="cp-value" data-value-for="project-body-size">17px</span>
+      </label>
+      <input id="pcp-body-size" type="range" min="12" max="24" step="0.5" value="17" data-var="--project-body-size" data-unit="px" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-body-leading">
+        Line height <span class="cp-value" data-value-for="project-body-leading">1.65</span>
+      </label>
+      <input id="pcp-body-leading" type="range" min="1.2" max="2.2" step="0.01" value="1.65" data-var="--project-body-leading" data-unit="" />
+    </div>
+
+    <!-- ===== Sidebar ===== -->
+    <div class="cp-section-title cp-section-title--spaced">Side media</div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-sidebar-width">
+        Sidebar width <span class="cp-value" data-value-for="project-sidebar-width">280px</span>
+      </label>
+      <input id="pcp-sidebar-width" type="range" min="160" max="520" step="4" value="280" data-var="--project-sidebar-width" data-unit="px" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-sidebar-gutter">
+        Column gap <span class="cp-value" data-value-for="project-sidebar-gutter">160px</span>
+      </label>
+      <input id="pcp-sidebar-gutter" type="range" min="0" max="160" step="2" value="160" data-var="--project-sidebar-gutter" data-unit="px" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-side-media-scale">
+        Image scale <span class="cp-value" data-value-for="project-side-media-scale">150%</span>
+      </label>
+      <input id="pcp-side-media-scale" type="range" min="0.4" max="1.8" step="0.05" value="1.5" data-var="--project-side-media-scale" data-unit="" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-side-stack-gap">
+        Stack padding <span class="cp-value" data-value-for="project-side-stack-gap">70px</span>
+      </label>
+      <input id="pcp-side-stack-gap" type="range" min="0" max="80" step="1" value="70" data-var="--project-side-stack-gap" data-unit="px" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label">Sticky</label>
+      <div class="cp-segmented" role="radiogroup" aria-label="Content image sticky">
+        <button type="button" role="radio" aria-checked="false" data-side-sticky="on">On</button>
+        <button type="button" role="radio" aria-checked="true" data-side-sticky="off">Off</button>
+      </div>
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-sidebar-top">
+        Sticky top offset <span class="cp-value" data-value-for="project-sidebar-top">2rem</span>
+      </label>
+      <input id="pcp-sidebar-top" type="range" min="0" max="12" step="0.25" value="2" data-var="--project-sidebar-top" data-unit="rem" />
+    </div>
+
+    <!-- ===== Links ===== -->
+    <div class="cp-section-title cp-section-title--spaced">Links</div>
+
+    <div class="cp-row">
+      <label class="cp-label">Layout</label>
+      <div class="cp-segmented" role="radiogroup" aria-label="Links layout">
+        <button type="button" role="radio" aria-checked="true" data-links-layout="sidebar">Sidebar</button>
+        <button type="button" role="radio" aria-checked="false" data-links-layout="title">Title</button>
+      </div>
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label">Header</label>
+      <div class="cp-segmented" role="radiogroup" aria-label="Links column header">
+        <button type="button" role="radio" aria-checked="true" data-links-header="show">Show</button>
+        <button type="button" role="radio" aria-checked="false" data-links-header="hide">Hide</button>
+      </div>
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label">Icons</label>
+      <div class="cp-segmented" role="radiogroup" aria-label="Links column icons">
+        <button type="button" role="radio" aria-checked="false" data-links-icons="text">Text</button>
+        <button type="button" role="radio" aria-checked="true" data-links-icons="both">Both</button>
+        <button type="button" role="radio" aria-checked="false" data-links-icons="only">Icons</button>
+      </div>
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label">Align</label>
+      <div class="cp-segmented" role="radiogroup" aria-label="Links column alignment">
+        <button type="button" role="radio" aria-checked="true" data-links-align="left">Left</button>
+        <button type="button" role="radio" aria-checked="false" data-links-align="center">Center</button>
+        <button type="button" role="radio" aria-checked="false" data-links-align="right">Right</button>
+      </div>
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-links-width">
+        Column width <span class="cp-value" data-value-for="project-links-width">160px</span>
+      </label>
+      <input id="pcp-links-width" type="range" min="80" max="280" step="4" value="160" data-var="--project-links-width" data-unit="px" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-links-gutter">
+        Column gap <span class="cp-value" data-value-for="project-links-gutter">160px</span>
+      </label>
+      <input id="pcp-links-gutter" type="range" min="0" max="160" step="2" value="160" data-var="--project-links-gutter" data-unit="px" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-links-gap">
+        Stack gap <span class="cp-value" data-value-for="project-links-gap">10px</span>
+      </label>
+      <input id="pcp-links-gap" type="range" min="0" max="40" step="1" value="10" data-var="--project-links-gap" data-unit="px" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-links-top">
+        Sticky top offset <span class="cp-value" data-value-for="project-links-top">2rem</span>
+      </label>
+      <input id="pcp-links-top" type="range" min="0" max="12" step="0.25" value="2" data-var="--project-links-top" data-unit="rem" />
+    </div>
+
+    <!-- ===== Gallery ===== -->
+    <div class="cp-section-title cp-section-title--spaced">Gallery</div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-gallery-height">
+        Image height <span class="cp-value" data-value-for="project-gallery-height">100vh</span>
+      </label>
+      <input id="pcp-gallery-height" type="range" min="40" max="120" step="1" value="100" data-var="--project-gallery-height" data-unit="vh" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-gallery-gap">
+        Gap <span class="cp-value" data-value-for="project-gallery-gap">0px</span>
+      </label>
+      <input id="pcp-gallery-gap" type="range" min="0" max="48" step="1" value="0" data-var="--project-gallery-gap" data-unit="px" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label">Label color</label>
+      <div class="cp-segmented" role="radiogroup" aria-label="Gallery label color">
+        <button type="button" role="radio" aria-checked="true" data-gallery-label-tone="auto">Auto</button>
+        <button type="button" role="radio" aria-checked="false" data-gallery-label-tone="dark">Dark</button>
+        <button type="button" role="radio" aria-checked="false" data-gallery-label-tone="light">White</button>
+      </div>
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-gallery-label-size">
+        Label size <span class="cp-value" data-value-for="gallery-label-size">13px</span>
+      </label>
+      <input id="pcp-gallery-label-size" type="range" min="8" max="32" step="0.5" value="13" data-var="--gallery-label-size" data-unit="px" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-gallery-label-padding">
+        Label spacing <span class="cp-value" data-value-for="gallery-label-padding">24px</span>
+      </label>
+      <input id="pcp-gallery-label-padding" type="range" min="0" max="80" step="1" value="24" data-var="--gallery-label-padding" data-unit="px" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-gallery-label-weight">
+        Label weight <span class="cp-value" data-value-for="gallery-label-weight">400</span>
+      </label>
+      <input id="pcp-gallery-label-weight" type="range" min="300" max="700" step="50" value="400" data-var="--gallery-label-weight" data-unit="" />
+    </div>
+
+    <!-- ===== Spacing ===== -->
+    <div class="cp-section-title cp-section-title--spaced">Spacing</div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-top-gap">
+        Gallery → blog <span class="cp-value" data-value-for="project-blog-top-gap">6rem</span>
+      </label>
+      <input id="pcp-top-gap" type="range" min="0" max="20" step="0.25" value="6" data-var="--project-blog-top-gap" data-unit="rem" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-meta-gap">
+        Header → body <span class="cp-value" data-value-for="project-meta-gap">1.5rem</span>
+      </label>
+      <input id="pcp-meta-gap" type="range" min="0" max="10" step="0.25" value="1.5" data-var="--project-meta-gap" data-unit="rem" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="pcp-bottom-gap">
+        Bottom space <span class="cp-value" data-value-for="project-bottom-gap">8rem</span>
+      </label>
+      <input id="pcp-bottom-gap" type="range" min="0" max="20" step="0.25" value="8" data-var="--project-bottom-gap" data-unit="rem" />
+    </div>
+
+    <div class="cp-actions">
+      <button class="cp-reset" type="button">Reset</button>
+    </div>
+  </div>
+</aside>
+
+<style>
+  /* Stack this panel below the main (home) panel so they don't collide
+     if both are ever on the same page. On project pages it will sit at the
+     top-right where the home panel normally lives. */
+  .project-control-panel {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1000;
+    width: 260px;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    background: #ffffff;
+    color: #1a1a1a;
+    border: 1px solid #d9d6cf;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .cp-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: #f7f5f1;
+    border-bottom: 1px solid #ece9e2;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  .cp-title {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    font-size: 11px;
+  }
+
+  .cp-toggle {
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    color: #555;
+  }
+
+  .cp-toggle:hover {
+    background: #ece9e2;
+  }
+
+  .project-control-panel[data-collapsed="true"] .cp-body {
+    display: none;
+  }
+
+  .project-control-panel[data-collapsed="true"] .cp-toggle {
+    font-size: 0;
+  }
+
+  .project-control-panel[data-collapsed="true"] .cp-toggle::before {
+    content: "+";
+    font-size: 16px;
+  }
+
+  .cp-body {
+    padding: 10px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cp-section-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #999;
+    margin-bottom: -2px;
+  }
+
+  .cp-section-title--spaced {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #ece9e2;
+  }
+
+  .cp-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cp-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    color: #333;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .cp-value {
+    color: #888;
+    font-variant-numeric: tabular-nums;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .cp-row input[type="range"] {
+    width: 100%;
+    margin: 0;
+    accent-color: #1a1a1a;
+  }
+
+  .cp-segmented {
+    display: flex;
+    border: 1px solid #d9d6cf;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .cp-segmented button {
+    flex: 1;
+    background: #ffffff;
+    border: 0;
+    padding: 6px 8px;
+    font-size: 11px;
+    cursor: pointer;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .cp-segmented button + button {
+    border-left: 1px solid #d9d6cf;
+  }
+
+  .cp-segmented button[aria-checked="true"] {
+    background: #1a1a1a;
+    color: #ffffff;
+  }
+
+  .cp-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 4px;
+  }
+
+  .cp-reset {
+    background: transparent;
+    border: 1px solid #d9d6cf;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .cp-reset:hover {
+    background: #f1efea;
+  }
+
+  @media print {
+    .project-control-panel {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { requestMediaLabelRefresh } from "../lib/mediaLabelContrast.ts";
+
+  const STORAGE_KEY = "portfolio-project-controls-v5";
+
+  type AlignMode = "left" | "center";
+  type LinksLayout = "sidebar" | "title";
+  type LinksHeader = "show" | "hide";
+  type LinksIcons = "text" | "both" | "only";
+  type LinksAlign = "left" | "center" | "right";
+  type LabelToneMode = "auto" | "dark" | "light";
+  type SideSticky = "on" | "off";
+  type BackIconKind = "chevron" | "arrow";
+  type BackIconStyle =
+    | "sharp"
+    | "round"
+    | "soft"
+    | "wide"
+    | "wide-round"
+    | "narrow";
+
+  const BACK_ICON_STYLES: BackIconStyle[] = [
+    "sharp",
+    "round",
+    "soft",
+    "wide",
+    "wide-round",
+    "narrow",
+  ];
+  const BACK_ICON_STYLE_LABELS: Record<BackIconStyle, string> = {
+    sharp: "Sharp",
+    round: "Round",
+    soft: "Soft",
+    wide: "Wide",
+    "wide-round": "Wide round",
+    narrow: "Narrow",
+  };
+
+  interface Settings {
+    sliders: Record<string, number>;
+    blogAlign: AlignMode;
+    blogText: AlignMode;
+    linksLayout: LinksLayout;
+    linksHeader: LinksHeader;
+    linksIcons: LinksIcons;
+    linksAlign: LinksAlign;
+    galleryLabelTone: LabelToneMode;
+    sideMediaSticky: SideSticky;
+    backIconKind: BackIconKind;
+    backIconStyle: BackIconStyle;
+    collapsed: boolean;
+  }
+
+  const DEFAULTS: Settings = {
+    sliders: {
+      "--project-blog-max": 700,
+      "--project-blog-padding": 60,
+      "--project-title-size": 48,
+      "--project-title-weight": 500,
+      "--project-body-size": 17,
+      "--project-body-leading": 1.65,
+      "--project-gallery-height": 100,
+      "--project-gallery-gap": 0,
+      "--gallery-label-size": 13,
+      "--gallery-label-padding": 24,
+      "--gallery-label-weight": 400,
+      "--project-blog-top-gap": 6,
+      "--project-meta-gap": 1.5,
+      "--project-bottom-gap": 8,
+      "--project-sidebar-width": 280,
+      "--project-sidebar-gutter": 160,
+      "--project-sidebar-top": 2,
+      "--project-side-stack-gap": 70,
+      "--project-side-media-scale": 1.5,
+      "--project-links-width": 160,
+      "--project-links-gutter": 160,
+      "--project-links-gap": 10,
+      "--project-links-top": 2,
+      "--back-size": 44,
+      "--back-radius": 0,
+      "--back-box-opacity": 100,
+      "--back-edge-padding": 0,
+      "--back-icon-thickness": 2,
+    },
+    blogAlign: "left",
+    blogText: "left",
+    linksLayout: "sidebar",
+    linksHeader: "show",
+    linksIcons: "both",
+    linksAlign: "left",
+    galleryLabelTone: "auto",
+    sideMediaSticky: "off",
+    backIconKind: "chevron",
+    backIconStyle: "sharp",
+    collapsed: false,
+  };
+
+  function loadSettings(): Settings {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(DEFAULTS);
+      const parsed = JSON.parse(raw) as Partial<Settings>;
+      const blogAlign: AlignMode = parsed.blogAlign === "center" ? "center" : "left";
+      const blogText: AlignMode = parsed.blogText === "center" ? "center" : "left";
+      const linksLayout: LinksLayout = parsed.linksLayout === "title" ? "title" : "sidebar";
+      const linksHeader: LinksHeader = parsed.linksHeader === "hide" ? "hide" : "show";
+      const linksIcons: LinksIcons =
+        parsed.linksIcons === "text" || parsed.linksIcons === "only"
+          ? parsed.linksIcons
+          : "both";
+      const linksAlign: LinksAlign =
+        parsed.linksAlign === "center" || parsed.linksAlign === "right"
+          ? parsed.linksAlign
+          : "left";
+      const galleryLabelTone: LabelToneMode =
+        parsed.galleryLabelTone === "dark" || parsed.galleryLabelTone === "light"
+          ? parsed.galleryLabelTone
+          : "auto";
+      const sideMediaSticky: SideSticky =
+        parsed.sideMediaSticky === "on" ? "on" : "off";
+      const backIconKind: BackIconKind =
+        parsed.backIconKind === "arrow" ? "arrow" : "chevron";
+      const backIconStyle: BackIconStyle = BACK_ICON_STYLES.includes(
+        parsed.backIconStyle as BackIconStyle,
+      )
+        ? (parsed.backIconStyle as BackIconStyle)
+        : "sharp";
+      return {
+        sliders: { ...DEFAULTS.sliders, ...(parsed.sliders ?? {}) },
+        blogAlign,
+        blogText,
+        linksLayout,
+        linksHeader,
+        linksIcons,
+        linksAlign,
+        galleryLabelTone,
+        sideMediaSticky,
+        backIconKind,
+        backIconStyle,
+        collapsed: Boolean(parsed.collapsed),
+      };
+    } catch {
+      return structuredClone(DEFAULTS);
+    }
+  }
+
+  function saveSettings(settings: Settings): void {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+    } catch {
+      /* ignore */
+    }
+  }
+
+  const PX_VARS = new Set([
+    "--project-blog-max",
+    "--project-blog-padding",
+    "--project-title-size",
+    "--project-sidebar-width",
+    "--project-sidebar-gutter",
+    "--project-side-stack-gap",
+    "--project-links-width",
+    "--project-links-gutter",
+    "--project-links-gap",
+    "--back-size",
+    "--back-radius",
+    "--back-edge-padding",
+  ]);
+  const VH_VARS = new Set(["--project-gallery-height"]);
+  const REM_VARS = new Set([
+    "--project-blog-top-gap",
+    "--project-meta-gap",
+    "--project-bottom-gap",
+    "--project-sidebar-top",
+    "--project-links-top",
+  ]);
+  const UNITLESS_VARS = new Set([
+    "--project-title-weight",
+    "--project-body-leading",
+    "--project-side-media-scale",
+    "--gallery-label-weight",
+    "--back-icon-thickness",
+  ]);
+  const PX_GAP_VARS = new Set(["--project-gallery-gap"]);
+  const PX_BODY_SIZE_VARS = new Set([
+    "--project-body-size",
+    "--gallery-label-size",
+    "--gallery-label-padding",
+  ]);
+
+  function formatValue(cssVar: string, value: number): string {
+    if (VH_VARS.has(cssVar)) return `${Math.round(value)}vh`;
+    if (REM_VARS.has(cssVar)) return `${value.toFixed(2).replace(/\.00$/, "")}rem`;
+    if (cssVar === "--project-side-media-scale") return `${Math.round(value * 100)}%`;
+    if (cssVar === "--back-box-opacity") return `${Math.round(value)}%`;
+    if (UNITLESS_VARS.has(cssVar)) {
+      if (cssVar === "--project-body-leading") return value.toFixed(2);
+      if (cssVar === "--back-icon-thickness") return value.toFixed(1);
+      return String(Math.round(value));
+    }
+    if (PX_GAP_VARS.has(cssVar)) return `${Math.round(value)}px`;
+    if (PX_BODY_SIZE_VARS.has(cssVar)) return `${value}px`;
+    if (PX_VARS.has(cssVar)) return `${Math.round(value)}px`;
+    return String(value);
+  }
+
+  function cssForSlider(cssVar: string, value: number): string {
+    if (VH_VARS.has(cssVar)) return `${value}vh`;
+    if (REM_VARS.has(cssVar)) return `${value}rem`;
+    if (cssVar === "--project-side-media-scale") return String(value);
+    if (cssVar === "--back-box-opacity") return String(value / 100);
+    if (UNITLESS_VARS.has(cssVar)) {
+      if (cssVar === "--project-body-leading") return String(value);
+      if (cssVar === "--back-icon-thickness") return String(value);
+      return String(Math.round(value));
+    }
+    if (PX_BODY_SIZE_VARS.has(cssVar)) return `${value}px`;
+    return `${value}px`;
+  }
+
+  function applySlider(cssVar: string, value: number): void {
+    document.documentElement.style.setProperty(cssVar, cssForSlider(cssVar, value));
+    if (cssVar.startsWith("--gallery-label-")) requestMediaLabelRefresh();
+  }
+
+  function applyGalleryLabelTone(mode: LabelToneMode): void {
+    document.documentElement.dataset.galleryLabelTone = mode;
+    requestMediaLabelRefresh();
+  }
+
+  function applySideMediaSticky(mode: SideSticky): void {
+    document.documentElement.dataset.projectSideMediaSticky = mode;
+  }
+
+  function applyBlogAlign(align: AlignMode): void {
+    document.documentElement.style.setProperty("--project-blog-align", align);
+    document.documentElement.style.setProperty(
+      "--project-blog-justify",
+      align === "center" ? "center" : "flex-start",
+    );
+  }
+
+  function applyBlogText(align: AlignMode): void {
+    document.documentElement.style.setProperty("--project-blog-align", align);
+  }
+
+  function applyLinksLayout(layout: LinksLayout): void {
+    document.documentElement.dataset.projectLinksLayout = layout;
+  }
+
+  function applyLinksHeader(header: LinksHeader): void {
+    document.documentElement.dataset.projectLinksHeader = header;
+  }
+
+  function applyLinksIcons(icons: LinksIcons): void {
+    document.documentElement.dataset.projectLinksIcons = icons;
+  }
+
+  function applyLinksAlign(align: LinksAlign): void {
+    document.documentElement.dataset.projectLinksAlign = align;
+    document.documentElement.style.setProperty("--project-links-align", align);
+    document.documentElement.style.setProperty(
+      "--project-links-align-items",
+      align === "center" ? "center" : align === "right" ? "flex-end" : "flex-start",
+    );
+  }
+
+  function applyBackIcon(kind: BackIconKind, style: BackIconStyle): void {
+    const button = document.querySelector<HTMLElement>(".back-button");
+    if (!button) return;
+    button.dataset.icon = kind;
+    button.dataset.style = style;
+  }
+
+  const settings = loadSettings();
+  const panel = document.querySelector<HTMLElement>(".project-control-panel");
+  if (!panel) throw new Error("ProjectControlPanel root not found");
+
+  // Apply saved state on load
+  for (const [cssVar, value] of Object.entries(settings.sliders)) {
+    applySlider(cssVar, value);
+  }
+  // Block align first, then overwrite text align (text align uses the same var)
+  applyBlogAlign(settings.blogAlign);
+  applyBlogText(settings.blogText);
+  applyLinksLayout(settings.linksLayout);
+  applyLinksHeader(settings.linksHeader);
+  applyLinksIcons(settings.linksIcons);
+  applyLinksAlign(settings.linksAlign);
+  applyGalleryLabelTone(settings.galleryLabelTone);
+  applySideMediaSticky(settings.sideMediaSticky);
+  applyBackIcon(settings.backIconKind, settings.backIconStyle);
+  panel.dataset.collapsed = settings.collapsed ? "true" : "false";
+
+  // --- Sliders ---
+  const sliders = panel.querySelectorAll<HTMLInputElement>('input[type="range"]');
+  for (const slider of sliders) {
+    const cssVar = slider.dataset.var;
+    if (!cssVar) continue;
+    const saved = settings.sliders[cssVar];
+    if (typeof saved === "number") slider.value = String(saved);
+
+    const valueKey = cssVar.replace(/^--/, "");
+    const valueEl = panel.querySelector<HTMLElement>(
+      `[data-value-for="${valueKey}"]`,
+    );
+    if (valueEl) valueEl.textContent = formatValue(cssVar, Number(slider.value));
+
+    slider.addEventListener("input", () => {
+      const num = Number(slider.value);
+      applySlider(cssVar, num);
+      if (valueEl) valueEl.textContent = formatValue(cssVar, num);
+      settings.sliders[cssVar] = num;
+      saveSettings(settings);
+    });
+  }
+
+  // --- Blog block align ---
+  const blogAlignButtons = panel.querySelectorAll<HTMLButtonElement>(
+    ".cp-segmented button[data-blog-align]",
+  );
+  function setBlogAlignUI(active: AlignMode): void {
+    for (const btn of blogAlignButtons) {
+      btn.setAttribute(
+        "aria-checked",
+        btn.dataset.blogAlign === active ? "true" : "false",
+      );
+    }
+  }
+  setBlogAlignUI(settings.blogAlign);
+  for (const btn of blogAlignButtons) {
+    btn.addEventListener("click", () => {
+      const align = (btn.dataset.blogAlign as AlignMode | undefined) ?? "left";
+      settings.blogAlign = align;
+      applyBlogAlign(align);
+      // Re-apply text align since it shares the same CSS var
+      applyBlogText(settings.blogText);
+      setBlogAlignUI(align);
+      saveSettings(settings);
+    });
+  }
+
+  // --- Blog text align ---
+  const blogTextButtons = panel.querySelectorAll<HTMLButtonElement>(
+    ".cp-segmented button[data-blog-text]",
+  );
+  function setBlogTextUI(active: AlignMode): void {
+    for (const btn of blogTextButtons) {
+      btn.setAttribute(
+        "aria-checked",
+        btn.dataset.blogText === active ? "true" : "false",
+      );
+    }
+  }
+  setBlogTextUI(settings.blogText);
+  for (const btn of blogTextButtons) {
+    btn.addEventListener("click", () => {
+      const align = (btn.dataset.blogText as AlignMode | undefined) ?? "left";
+      settings.blogText = align;
+      applyBlogText(align);
+      setBlogTextUI(align);
+      saveSettings(settings);
+    });
+  }
+
+  function bindSegmented<T extends string>(
+    attr: string,
+    current: T,
+    apply: (value: T) => void,
+    save: (value: T) => void,
+  ): (value: T) => void {
+    const buttons = panel.querySelectorAll<HTMLButtonElement>(
+      `.cp-segmented button[${attr}]`,
+    );
+    const setUI = (active: T): void => {
+      for (const btn of buttons) {
+        btn.setAttribute(
+          "aria-checked",
+          btn.getAttribute(attr) === active ? "true" : "false",
+        );
+      }
+    };
+    setUI(current);
+    for (const btn of buttons) {
+      btn.addEventListener("click", () => {
+        const value = (btn.getAttribute(attr) as T | null) ?? current;
+        apply(value);
+        save(value);
+        setUI(value);
+        saveSettings(settings);
+      });
+    }
+    return setUI;
+  }
+
+  const setLinksLayoutUI = bindSegmented<LinksLayout>(
+    "data-links-layout",
+    settings.linksLayout,
+    applyLinksLayout,
+    (value) => {
+      settings.linksLayout = value;
+    },
+  );
+  const setLinksHeaderUI = bindSegmented<LinksHeader>(
+    "data-links-header",
+    settings.linksHeader,
+    applyLinksHeader,
+    (value) => {
+      settings.linksHeader = value;
+    },
+  );
+  const setLinksIconsUI = bindSegmented<LinksIcons>(
+    "data-links-icons",
+    settings.linksIcons,
+    applyLinksIcons,
+    (value) => {
+      settings.linksIcons = value;
+    },
+  );
+  const setLinksAlignUI = bindSegmented<LinksAlign>(
+    "data-links-align",
+    settings.linksAlign,
+    applyLinksAlign,
+    (value) => {
+      settings.linksAlign = value;
+    },
+  );
+  const setGalleryLabelToneUI = bindSegmented<LabelToneMode>(
+    "data-gallery-label-tone",
+    settings.galleryLabelTone,
+    applyGalleryLabelTone,
+    (value) => {
+      settings.galleryLabelTone = value;
+    },
+  );
+  const setSideMediaStickyUI = bindSegmented<SideSticky>(
+    "data-side-sticky",
+    settings.sideMediaSticky,
+    applySideMediaSticky,
+    (value) => {
+      settings.sideMediaSticky = value;
+    },
+  );
+
+  // --- Back button icon sliders ---
+  const backIconKindSlider = panel.querySelector<HTMLInputElement>(
+    "input[data-back-icon-kind]",
+  );
+  const backIconStyleSlider = panel.querySelector<HTMLInputElement>(
+    "input[data-back-icon-style]",
+  );
+  const backIconKindValue = panel.querySelector<HTMLElement>(
+    '[data-value-for="back-icon-kind"]',
+  );
+  const backIconStyleValue = panel.querySelector<HTMLElement>(
+    '[data-value-for="back-icon-style"]',
+  );
+
+  function syncBackIconUI(): void {
+    if (backIconKindSlider) {
+      backIconKindSlider.value = settings.backIconKind === "arrow" ? "1" : "0";
+    }
+    if (backIconStyleSlider) {
+      backIconStyleSlider.value = String(
+        Math.max(0, BACK_ICON_STYLES.indexOf(settings.backIconStyle)),
+      );
+    }
+    if (backIconKindValue) {
+      backIconKindValue.textContent =
+        settings.backIconKind === "arrow" ? "Arrow" : "Chevron";
+    }
+    if (backIconStyleValue) {
+      backIconStyleValue.textContent =
+        BACK_ICON_STYLE_LABELS[settings.backIconStyle];
+    }
+  }
+
+  syncBackIconUI();
+
+  backIconKindSlider?.addEventListener("input", () => {
+    settings.backIconKind = backIconKindSlider.value === "1" ? "arrow" : "chevron";
+    applyBackIcon(settings.backIconKind, settings.backIconStyle);
+    syncBackIconUI();
+    saveSettings(settings);
+  });
+
+  backIconStyleSlider?.addEventListener("input", () => {
+    const index = Number(backIconStyleSlider.value);
+    settings.backIconStyle = BACK_ICON_STYLES[index] ?? "sharp";
+    applyBackIcon(settings.backIconKind, settings.backIconStyle);
+    syncBackIconUI();
+    saveSettings(settings);
+  });
+
+  // --- Collapse ---
+  const toggle = panel.querySelector<HTMLButtonElement>(".cp-toggle");
+  toggle?.addEventListener("click", () => {
+    const collapsed = panel.dataset.collapsed !== "true";
+    panel.dataset.collapsed = collapsed ? "true" : "false";
+    settings.collapsed = collapsed;
+    saveSettings(settings);
+  });
+
+  // --- Reset ---
+  const reset = panel.querySelector<HTMLButtonElement>(".cp-reset");
+  reset?.addEventListener("click", () => {
+    const fresh = structuredClone(DEFAULTS);
+    settings.sliders = fresh.sliders;
+    settings.blogAlign = fresh.blogAlign;
+    settings.blogText = fresh.blogText;
+    settings.linksLayout = fresh.linksLayout;
+    settings.linksHeader = fresh.linksHeader;
+    settings.linksIcons = fresh.linksIcons;
+    settings.linksAlign = fresh.linksAlign;
+    settings.galleryLabelTone = fresh.galleryLabelTone;
+    settings.sideMediaSticky = fresh.sideMediaSticky;
+    settings.backIconKind = fresh.backIconKind;
+    settings.backIconStyle = fresh.backIconStyle;
+    for (const slider of sliders) {
+      const cssVar = slider.dataset.var;
+      if (!cssVar) continue;
+      const value = fresh.sliders[cssVar];
+      if (typeof value !== "number") continue;
+      slider.value = String(value);
+      applySlider(cssVar, value);
+      const valueKey = cssVar.replace(/^--/, "");
+      const valueEl = panel.querySelector<HTMLElement>(
+        `[data-value-for="${valueKey}"]`,
+      );
+      if (valueEl) valueEl.textContent = formatValue(cssVar, value);
+    }
+    applyBlogAlign(fresh.blogAlign);
+    applyBlogText(fresh.blogText);
+    setBlogAlignUI(fresh.blogAlign);
+    setBlogTextUI(fresh.blogText);
+    applyLinksLayout(fresh.linksLayout);
+    applyLinksHeader(fresh.linksHeader);
+    applyLinksIcons(fresh.linksIcons);
+    applyLinksAlign(fresh.linksAlign);
+    setLinksLayoutUI(fresh.linksLayout);
+    setLinksHeaderUI(fresh.linksHeader);
+    setLinksIconsUI(fresh.linksIcons);
+    setLinksAlignUI(fresh.linksAlign);
+    applyGalleryLabelTone(fresh.galleryLabelTone);
+    setGalleryLabelToneUI(fresh.galleryLabelTone);
+    applySideMediaSticky(fresh.sideMediaSticky);
+    setSideMediaStickyUI(fresh.sideMediaSticky);
+    applyBackIcon(fresh.backIconKind, fresh.backIconStyle);
+    syncBackIconUI();
+    saveSettings(settings);
+  });
+</script>

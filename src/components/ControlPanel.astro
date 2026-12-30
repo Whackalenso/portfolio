@@ -1,0 +1,733 @@
+---
+---
+
+<aside class="control-panel" data-collapsed="false" aria-label="Layout controls">
+  <header class="cp-header">
+    <span class="cp-title">Layout</span>
+    <button class="cp-toggle" type="button" aria-label="Collapse panel">−</button>
+  </header>
+
+  <div class="cp-body">
+    <!-- ===== Typography ===== -->
+    <div class="cp-section-title">Typography</div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="cp-wordmark-font">Font</label>
+      <select id="cp-wordmark-font" class="cp-select" data-control="font">
+        <option value="Space Grotesk">Space Grotesk</option>
+        <option value="Futura">Futura</option>
+        <option value="New Order">New Order</option>
+        <option value="Josefin Sans">Josefin Sans</option>
+        <option value="Inter">Inter</option>
+        <option value="DM Sans">DM Sans</option>
+        <option value="IBM Plex Sans">IBM Plex Sans</option>
+        <option value="IBM Plex Mono">IBM Plex Mono</option>
+        <option value="Space Mono">Space Mono</option>
+        <option value="JetBrains Mono">JetBrains Mono</option>
+        <option value="Instrument Serif">Instrument Serif</option>
+        <option value="Fraunces">Fraunces</option>
+        <option value="Pixelify Sans">Pixelify Sans</option>
+      </select>
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label">Case</label>
+      <div class="cp-segmented" role="radiogroup" aria-label="Letter case">
+        <button type="button" role="radio" aria-checked="true" data-case="lowercase">aa</button>
+        <button type="button" role="radio" aria-checked="false" data-case="none">Aa</button>
+        <button type="button" role="radio" aria-checked="false" data-case="uppercase">AA</button>
+      </div>
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="cp-wordmark-weight">
+        Weight <span class="cp-value" data-value-for="wordmark-weight">500</span>
+      </label>
+      <input id="cp-wordmark-weight" type="range" min="300" max="900" step="50" value="500" data-var="--wordmark-weight" data-unit="" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="cp-wordmark-tracking">
+        Tracking <span class="cp-value" data-value-for="wordmark-tracking">-0.030em</span>
+      </label>
+      <input id="cp-wordmark-tracking" type="range" min="-0.1" max="0.2" step="0.005" value="-0.03" data-var="--wordmark-tracking" data-unit="em" />
+    </div>
+
+    <!-- ===== Layout ===== -->
+    <div class="cp-section-title cp-section-title--spaced">Layout</div>
+
+    <div class="cp-row">
+      <label class="cp-label">Header align</label>
+      <div class="cp-segmented" role="radiogroup" aria-label="Header alignment">
+        <button type="button" role="radio" aria-checked="true" data-align="left">Left</button>
+        <button type="button" role="radio" aria-checked="false" data-align="center">Center</button>
+      </div>
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="cp-content-padding">
+        Content margin <span class="cp-value" data-value-for="content-padding">40px</span>
+      </label>
+      <input id="cp-content-padding" type="range" min="0" max="160" step="1" value="40" data-var="--content-padding" data-unit="px" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="cp-container-max">
+        Container max <span class="cp-value" data-value-for="container-max">640px</span>
+      </label>
+      <input id="cp-container-max" type="range" min="400" max="1800" step="10" value="640" data-var="--container-max" data-unit="px" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="cp-wordmark-size">
+        Header text size <span class="cp-value" data-value-for="wordmark-size">72px</span>
+      </label>
+      <input id="cp-wordmark-size" type="range" min="24" max="160" step="1" value="72" data-var="--wordmark-size" data-unit="px" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="cp-card-min">
+        Card size <span class="cp-value" data-value-for="card-min">320px</span>
+      </label>
+      <input id="cp-card-min" type="range" min="160" max="600" step="4" value="320" data-var="--card-min" data-unit="px" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="cp-card-gap">
+        Card gap <span class="cp-value" data-value-for="card-gap">40px</span>
+      </label>
+      <input id="cp-card-gap" type="range" min="0" max="96" step="1" value="40" data-var="--card-gap" data-unit="px" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="cp-card-aspect">
+        Card aspect (w/h) <span class="cp-value" data-value-for="card-aspect">1.10</span>
+      </label>
+      <input id="cp-card-aspect" type="range" min="0.5" max="2" step="0.01" value="1.1" data-var="--card-aspect" data-unit="" />
+    </div>
+
+    <!-- ===== Card labels ===== -->
+    <div class="cp-section-title cp-section-title--spaced">Card labels</div>
+
+    <div class="cp-row">
+      <label class="cp-label">Text color</label>
+      <div class="cp-segmented" role="radiogroup" aria-label="Card label color">
+        <button type="button" role="radio" aria-checked="true" data-card-label-tone="auto">Auto</button>
+        <button type="button" role="radio" aria-checked="false" data-card-label-tone="dark">Dark</button>
+        <button type="button" role="radio" aria-checked="false" data-card-label-tone="light">White</button>
+      </div>
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="cp-card-label-size">
+        Size <span class="cp-value" data-value-for="card-label-size">13px</span>
+      </label>
+      <input id="cp-card-label-size" type="range" min="8" max="32" step="0.5" value="13" data-var="--card-label-size" data-unit="px" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="cp-card-label-padding">
+        Spacing <span class="cp-value" data-value-for="card-label-padding">16px</span>
+      </label>
+      <input id="cp-card-label-padding" type="range" min="0" max="64" step="1" value="16" data-var="--card-label-padding" data-unit="px" />
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label" for="cp-card-label-weight">
+        Weight <span class="cp-value" data-value-for="card-label-weight">400</span>
+      </label>
+      <input id="cp-card-label-weight" type="range" min="300" max="700" step="50" value="400" data-var="--card-label-weight" data-unit="" />
+    </div>
+
+    <!-- ===== Links ===== -->
+    <div class="cp-section-title cp-section-title--spaced">Links</div>
+
+    <div class="cp-row">
+      <label class="cp-label">About page</label>
+      <div class="cp-segmented" role="radiogroup" aria-label="About page links">
+        <button type="button" role="radio" aria-checked="true" data-site-links-about="show">Show</button>
+        <button type="button" role="radio" aria-checked="false" data-site-links-about="hide">Hide</button>
+      </div>
+    </div>
+
+    <div class="cp-row">
+      <label class="cp-label">Bottom right</label>
+      <div class="cp-segmented" role="radiogroup" aria-label="Bottom right links">
+        <button type="button" role="radio" aria-checked="true" data-site-links-corner="hide">Hide</button>
+        <button type="button" role="radio" aria-checked="false" data-site-links-corner="text">Text</button>
+        <button type="button" role="radio" aria-checked="false" data-site-links-corner="icons">Icons</button>
+      </div>
+    </div>
+
+    <div class="cp-actions">
+      <button class="cp-reset" type="button">Reset</button>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .control-panel {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 1000;
+    width: 260px;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    background: #ffffff;
+    color: #1a1a1a;
+    border: 1px solid #d9d6cf;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .cp-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: #f7f5f1;
+    border-bottom: 1px solid #ece9e2;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  .cp-title {
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    font-size: 11px;
+  }
+
+  .cp-toggle {
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    color: #555;
+  }
+
+  .cp-toggle:hover {
+    background: #ece9e2;
+  }
+
+  .control-panel[data-collapsed="true"] .cp-body {
+    display: none;
+  }
+
+  .control-panel[data-collapsed="true"] .cp-toggle {
+    font-size: 0;
+  }
+
+  .control-panel[data-collapsed="true"] .cp-toggle::before {
+    content: "+";
+    font-size: 16px;
+  }
+
+  .cp-body {
+    padding: 10px 12px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cp-section-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #999;
+    margin-bottom: -2px;
+  }
+
+  .cp-section-title--spaced {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #ece9e2;
+  }
+
+  .cp-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .cp-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    color: #333;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .cp-value {
+    color: #888;
+    font-variant-numeric: tabular-nums;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .cp-row input[type="range"] {
+    width: 100%;
+    margin: 0;
+    accent-color: #1a1a1a;
+  }
+
+  .cp-select {
+    width: 100%;
+    appearance: none;
+    -webkit-appearance: none;
+    background: #ffffff;
+    border: 1px solid #d9d6cf;
+    border-radius: 6px;
+    padding: 6px 28px 6px 10px;
+    font-size: 12px;
+    color: #1a1a1a;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path fill='none' stroke='%23555' stroke-width='1.3' d='M1 1l4 4 4-4'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+  }
+
+  .cp-segmented {
+    display: flex;
+    border: 1px solid #d9d6cf;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .cp-segmented button {
+    flex: 1;
+    background: #ffffff;
+    border: 0;
+    padding: 6px 8px;
+    font-size: 11px;
+    cursor: pointer;
+    color: #555;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .cp-segmented button + button {
+    border-left: 1px solid #d9d6cf;
+  }
+
+  .cp-segmented button[aria-checked="true"] {
+    background: #1a1a1a;
+    color: #ffffff;
+  }
+
+  .cp-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 4px;
+  }
+
+  .cp-reset {
+    background: transparent;
+    border: 1px solid #d9d6cf;
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .cp-reset:hover {
+    background: #f1efea;
+  }
+
+  @media print {
+    .control-panel {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  import { requestMediaLabelRefresh } from "../lib/mediaLabelContrast.ts";
+
+  const STORAGE_KEY = "portfolio-controls-v3";
+
+  type AlignMode = "left" | "center";
+  type CaseMode = "lowercase" | "none" | "uppercase";
+  type LinkToggle = "show" | "hide";
+  type CornerMode = "hide" | "text" | "icons";
+  type LabelToneMode = "auto" | "dark" | "light";
+
+  interface Settings {
+    sliders: Record<string, number>;
+    align: AlignMode;
+    font: string;
+    fontCase: CaseMode;
+    collapsed: boolean;
+    siteLinksAbout: LinkToggle;
+    siteLinksCorner: CornerMode;
+    cardLabelTone: LabelToneMode;
+  }
+
+  const DEFAULTS: Settings = {
+    sliders: {
+      "--content-padding": 40,
+      "--container-max": 640,
+      "--wordmark-size": 72,
+      "--card-min": 320,
+      "--card-gap": 40,
+      "--card-aspect": 1.1,
+      "--wordmark-weight": 500,
+      "--wordmark-tracking": -0.03,
+      "--card-label-size": 13,
+      "--card-label-padding": 16,
+      "--card-label-weight": 400,
+    },
+    align: "left",
+    font: "Space Grotesk",
+    fontCase: "lowercase",
+    collapsed: false,
+    siteLinksAbout: "show",
+    siteLinksCorner: "hide",
+    cardLabelTone: "auto",
+  };
+
+  /** Map from a short font name to a full CSS font stack. */
+  const FONT_STACKS: Record<string, string> = {
+    "Space Grotesk": '"Space Grotesk", "Inter", sans-serif',
+    "Futura": '"Futura", "Jost", "Century Gothic", sans-serif',
+    "New Order": '"New Order", "Jost", "Futura", "Helvetica Neue", sans-serif',
+    "Josefin Sans": '"Josefin Sans", sans-serif',
+    "Inter": '"Inter", sans-serif',
+    "DM Sans": '"DM Sans", sans-serif',
+    "IBM Plex Sans": '"IBM Plex Sans", sans-serif',
+    "IBM Plex Mono": '"IBM Plex Mono", ui-monospace, monospace',
+    "Space Mono": '"Space Mono", ui-monospace, monospace',
+    "JetBrains Mono": '"JetBrains Mono", ui-monospace, monospace',
+    "Instrument Serif": '"Instrument Serif", Georgia, serif',
+    "Fraunces": '"Fraunces", Georgia, serif',
+    "Pixelify Sans": '"Pixelify Sans", ui-monospace, monospace',
+  };
+
+  function loadSettings(): Settings {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return structuredClone(DEFAULTS);
+      const parsed = JSON.parse(raw) as Partial<Settings> & {
+        siteLinksCorner?: string;
+      };
+      const align: AlignMode = parsed.align === "center" ? "center" : "left";
+      const fontCase: CaseMode =
+        parsed.fontCase === "none" || parsed.fontCase === "uppercase"
+          ? parsed.fontCase
+          : "lowercase";
+      const font =
+        typeof parsed.font === "string" && FONT_STACKS[parsed.font]
+          ? parsed.font
+          : DEFAULTS.font;
+      const siteLinksAbout: LinkToggle =
+        parsed.siteLinksAbout === "hide" ? "hide" : "show";
+      const siteLinksCorner: CornerMode =
+        parsed.siteLinksCorner === "text" || parsed.siteLinksCorner === "icons"
+          ? parsed.siteLinksCorner
+          : parsed.siteLinksCorner === "show"
+            ? "text"
+            : "hide";
+      const cardLabelTone: LabelToneMode =
+        parsed.cardLabelTone === "dark" || parsed.cardLabelTone === "light"
+          ? parsed.cardLabelTone
+          : "auto";
+      return {
+        sliders: { ...DEFAULTS.sliders, ...(parsed.sliders ?? {}) },
+        align,
+        font,
+        fontCase,
+        collapsed: Boolean(parsed.collapsed),
+        siteLinksAbout,
+        siteLinksCorner,
+        cardLabelTone,
+      };
+    } catch {
+      return structuredClone(DEFAULTS);
+    }
+  }
+
+  function saveSettings(settings: Settings): void {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+    } catch {
+      /* ignore quota / private-mode errors */
+    }
+  }
+
+  function formatValue(cssVar: string, value: number): string {
+    if (cssVar === "--card-aspect") return value.toFixed(2);
+    if (cssVar === "--wordmark-tracking") {
+      return `${value.toFixed(3)}em`;
+    }
+    if (cssVar === "--wordmark-weight" || cssVar === "--card-label-weight") {
+      return String(Math.round(value));
+    }
+    if (cssVar === "--card-label-size") return `${value}px`;
+    return `${Math.round(value)}px`;
+  }
+
+  function cssForSlider(cssVar: string, value: number): string {
+    if (cssVar === "--card-aspect") return String(value);
+    if (cssVar === "--wordmark-tracking") {
+      return `${value}em`;
+    }
+    if (cssVar === "--wordmark-weight" || cssVar === "--card-label-weight") {
+      return String(Math.round(value));
+    }
+    return `${value}px`;
+  }
+
+  function applySlider(cssVar: string, value: number): void {
+    document.documentElement.style.setProperty(cssVar, cssForSlider(cssVar, value));
+    if (cssVar.startsWith("--card-label-")) requestMediaLabelRefresh();
+  }
+
+  function applyCardLabelTone(mode: LabelToneMode): void {
+    document.documentElement.dataset.cardLabelTone = mode;
+    requestMediaLabelRefresh();
+  }
+
+  function applyAlign(align: AlignMode): void {
+    document.documentElement.style.setProperty("--header-align", align);
+    document.documentElement.style.setProperty(
+      "--header-justify",
+      align === "center" ? "center" : "flex-start",
+    );
+  }
+
+  function applyFont(fontLabel: string): void {
+    const stack = FONT_STACKS[fontLabel] ?? FONT_STACKS[DEFAULTS.font]!;
+    document.documentElement.style.setProperty("--wordmark-font", stack);
+  }
+
+  function applyCase(mode: CaseMode): void {
+    document.documentElement.style.setProperty("--wordmark-case", mode);
+  }
+
+  function applySiteLinks(about: LinkToggle, corner: CornerMode): void {
+    document.documentElement.dataset.siteLinksAbout = about;
+    document.documentElement.dataset.siteLinksCorner = corner;
+  }
+
+  const settings = loadSettings();
+  const panel = document.querySelector<HTMLElement>(".control-panel");
+  if (!panel) throw new Error("ControlPanel root not found");
+
+  // Apply saved state
+  for (const [cssVar, value] of Object.entries(settings.sliders)) {
+    applySlider(cssVar, value);
+  }
+  applyAlign(settings.align);
+  applyFont(settings.font);
+  applyCase(settings.fontCase);
+  applySiteLinks(settings.siteLinksAbout, settings.siteLinksCorner);
+  applyCardLabelTone(settings.cardLabelTone);
+  panel.dataset.collapsed = settings.collapsed ? "true" : "false";
+
+  // --- Sliders ---
+  const sliders = panel.querySelectorAll<HTMLInputElement>('input[type="range"]');
+  for (const slider of sliders) {
+    const cssVar = slider.dataset.var;
+    if (!cssVar) continue;
+    const saved = settings.sliders[cssVar];
+    if (typeof saved === "number") slider.value = String(saved);
+
+    const valueKey = cssVar.replace(/^--/, "");
+    const valueEl = panel.querySelector<HTMLElement>(
+      `[data-value-for="${valueKey}"]`,
+    );
+    if (valueEl) valueEl.textContent = formatValue(cssVar, Number(slider.value));
+
+    slider.addEventListener("input", () => {
+      const num = Number(slider.value);
+      applySlider(cssVar, num);
+      if (valueEl) valueEl.textContent = formatValue(cssVar, num);
+      settings.sliders[cssVar] = num;
+      saveSettings(settings);
+    });
+  }
+
+  // --- Header alignment segmented ---
+  const alignButtons = panel.querySelectorAll<HTMLButtonElement>(
+    ".cp-segmented button[data-align]",
+  );
+  function setAlignUI(active: AlignMode): void {
+    for (const btn of alignButtons) {
+      btn.setAttribute(
+        "aria-checked",
+        btn.dataset.align === active ? "true" : "false",
+      );
+    }
+  }
+  setAlignUI(settings.align);
+  for (const btn of alignButtons) {
+    btn.addEventListener("click", () => {
+      const align = (btn.dataset.align as AlignMode | undefined) ?? "left";
+      settings.align = align;
+      applyAlign(align);
+      setAlignUI(align);
+      saveSettings(settings);
+    });
+  }
+
+  // --- Font select ---
+  const fontSelect = panel.querySelector<HTMLSelectElement>(
+    'select[data-control="font"]',
+  );
+  if (fontSelect) {
+    fontSelect.value = settings.font;
+    fontSelect.addEventListener("change", () => {
+      settings.font = fontSelect.value;
+      applyFont(fontSelect.value);
+      saveSettings(settings);
+    });
+  }
+
+  // --- Case segmented ---
+  const caseButtons = panel.querySelectorAll<HTMLButtonElement>(
+    ".cp-segmented button[data-case]",
+  );
+  function setCaseUI(active: CaseMode): void {
+    for (const btn of caseButtons) {
+      btn.setAttribute(
+        "aria-checked",
+        btn.dataset.case === active ? "true" : "false",
+      );
+    }
+  }
+  setCaseUI(settings.fontCase);
+  for (const btn of caseButtons) {
+    btn.addEventListener("click", () => {
+      const mode = (btn.dataset.case as CaseMode | undefined) ?? "lowercase";
+      settings.fontCase = mode;
+      applyCase(mode);
+      setCaseUI(mode);
+      saveSettings(settings);
+    });
+  }
+
+  // --- Site links toggles ---
+  const aboutLinkButtons = panel.querySelectorAll<HTMLButtonElement>(
+    ".cp-segmented button[data-site-links-about]",
+  );
+  const cornerLinkButtons = panel.querySelectorAll<HTMLButtonElement>(
+    ".cp-segmented button[data-site-links-corner]",
+  );
+  function setLinkToggleUI(
+    buttons: NodeListOf<HTMLButtonElement>,
+    attr: "siteLinksAbout" | "siteLinksCorner",
+    active: string,
+  ): void {
+    for (const btn of buttons) {
+      btn.setAttribute(
+        "aria-checked",
+        btn.dataset[attr] === active ? "true" : "false",
+      );
+    }
+  }
+  setLinkToggleUI(aboutLinkButtons, "siteLinksAbout", settings.siteLinksAbout);
+  setLinkToggleUI(cornerLinkButtons, "siteLinksCorner", settings.siteLinksCorner);
+
+  // --- Card label color ---
+  const cardLabelToneButtons = panel.querySelectorAll<HTMLButtonElement>(
+    ".cp-segmented button[data-card-label-tone]",
+  );
+  function setCardLabelToneUI(active: LabelToneMode): void {
+    for (const btn of cardLabelToneButtons) {
+      btn.setAttribute(
+        "aria-checked",
+        btn.dataset.cardLabelTone === active ? "true" : "false",
+      );
+    }
+  }
+  setCardLabelToneUI(settings.cardLabelTone);
+  for (const btn of cardLabelToneButtons) {
+    btn.addEventListener("click", () => {
+      const mode =
+        (btn.dataset.cardLabelTone as LabelToneMode | undefined) ?? "auto";
+      settings.cardLabelTone = mode;
+      applyCardLabelTone(mode);
+      setCardLabelToneUI(mode);
+      saveSettings(settings);
+    });
+  }
+  for (const btn of aboutLinkButtons) {
+    btn.addEventListener("click", () => {
+      const value = (btn.dataset.siteLinksAbout as LinkToggle | undefined) ?? "show";
+      settings.siteLinksAbout = value;
+      applySiteLinks(settings.siteLinksAbout, settings.siteLinksCorner);
+      setLinkToggleUI(aboutLinkButtons, "siteLinksAbout", value);
+      saveSettings(settings);
+    });
+  }
+  for (const btn of cornerLinkButtons) {
+    btn.addEventListener("click", () => {
+      const value = (btn.dataset.siteLinksCorner as CornerMode | undefined) ?? "hide";
+      settings.siteLinksCorner = value;
+      applySiteLinks(settings.siteLinksAbout, settings.siteLinksCorner);
+      setLinkToggleUI(cornerLinkButtons, "siteLinksCorner", value);
+      saveSettings(settings);
+    });
+  }
+
+  // --- Collapse toggle ---
+  const toggle = panel.querySelector<HTMLButtonElement>(".cp-toggle");
+  toggle?.addEventListener("click", () => {
+    const collapsed = panel.dataset.collapsed !== "true";
+    panel.dataset.collapsed = collapsed ? "true" : "false";
+    settings.collapsed = collapsed;
+    saveSettings(settings);
+  });
+
+  // --- Reset ---
+  const reset = panel.querySelector<HTMLButtonElement>(".cp-reset");
+  reset?.addEventListener("click", () => {
+    const fresh = structuredClone(DEFAULTS);
+    settings.sliders = fresh.sliders;
+    settings.align = fresh.align;
+    settings.font = fresh.font;
+    settings.fontCase = fresh.fontCase;
+    settings.siteLinksAbout = fresh.siteLinksAbout;
+    settings.siteLinksCorner = fresh.siteLinksCorner;
+    settings.cardLabelTone = fresh.cardLabelTone;
+    for (const slider of sliders) {
+      const cssVar = slider.dataset.var;
+      if (!cssVar) continue;
+      const value = fresh.sliders[cssVar];
+      if (typeof value !== "number") continue;
+      slider.value = String(value);
+      applySlider(cssVar, value);
+      const valueKey = cssVar.replace(/^--/, "");
+      const valueEl = panel.querySelector<HTMLElement>(
+        `[data-value-for="${valueKey}"]`,
+      );
+      if (valueEl) valueEl.textContent = formatValue(cssVar, value);
+    }
+    applyAlign(fresh.align);
+    setAlignUI(fresh.align);
+    applyFont(fresh.font);
+    if (fontSelect) fontSelect.value = fresh.font;
+    applyCase(fresh.fontCase);
+    setCaseUI(fresh.fontCase);
+    applySiteLinks(fresh.siteLinksAbout, fresh.siteLinksCorner);
+    setLinkToggleUI(aboutLinkButtons, "siteLinksAbout", fresh.siteLinksAbout);
+    setLinkToggleUI(cornerLinkButtons, "siteLinksCorner", fresh.siteLinksCorner);
+    applyCardLabelTone(fresh.cardLabelTone);
+    setCardLabelToneUI(fresh.cardLabelTone);
+    saveSettings(settings);
+  });
+</script>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2400 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="bleed">
+  <rect width="2400" height="900" fill="#aea89b"/>
+  <text x="50%" y="50%" text-anchor="middle" dominant-baseline="middle"
+        font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif"
+        font-size="72"
+        font-weight="500"
+        letter-spacing="0.02em"
+        fill="#1a1a1a" opacity="0.55">bleed</text>
+  <text x="50%" y="504" text-anchor="middle" dominant-baseline="middle"
+        font-family="Inter, -apple-system, BlinkMacSystemFont, sans-serif"
+        font-size="32"
+        fill="#1a1a1a" opacity="0.35">variant: bleed</text>
+</svg>

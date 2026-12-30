@@ -1,0 +1,57 @@
+---
+interface Props {
+  current?: "projects" | "about";
+}
+
+const { current = "projects" } = Astro.props;
+---
+
+<header class="site-header container">
+  <h1 class="wordmark">Nigel Weiss</h1>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="/" aria-current={current === "projects" ? "page" : undefined}>projects</a>
+    <a href="/about" aria-current={current === "about" ? "page" : undefined}>about</a>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-lg);
+    text-align: var(--header-align);
+  }
+
+  .wordmark {
+    margin: 0;
+    font-family: var(--wordmark-font);
+    font-size: var(--wordmark-size);
+    font-weight: var(--wordmark-weight);
+    letter-spacing: var(--wordmark-tracking);
+    text-transform: var(--wordmark-case);
+    line-height: 1.05;
+  }
+
+  .site-nav {
+    margin-top: var(--space-md);
+    display: flex;
+    gap: var(--space-md);
+    justify-content: var(--header-justify);
+  }
+
+  .site-nav a {
+    font-size: 1rem;
+    color: var(--color-muted);
+    padding-bottom: 2px;
+    border-bottom: 1px solid transparent;
+    text-transform: lowercase;
+  }
+
+  .site-nav a:hover,
+  .site-nav a[aria-current="page"] {
+    color: var(--color-fg);
+  }
+
+  .site-nav a[aria-current="page"] {
+    border-bottom-color: currentColor;
+  }
+</style>

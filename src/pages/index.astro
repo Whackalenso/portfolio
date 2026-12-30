@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import ControlPanel from "../components/ControlPanel.astro";
+import SiteLinks from "../components/SiteLinks.astro";
+import { loadCover, listProjects, slugFromEntry } from "../lib/projects.ts";
+import { showLayoutPanel } from "../lib/layoutPanel.ts";
+
+const projects = await listProjects();
+---
+
+<BaseLayout title="Nigel Weiss">
+  <div class="home-shell">
+    <Header current="projects" />
+    <main class="container">
+      <section id="projects" class="project-grid">
+        {
+          projects.map((entry) => (
+            <ProjectCard
+              name={entry.data.title}
+              href={`/projects/${slugFromEntry(entry)}`}
+              cover={loadCover(entry)}
+            />
+          ))
+        }
+      </section>
+    </main>
+    <SiteLinks variant="corner" />
+  </div>
+  {showLayoutPanel && <ControlPanel />}
+</BaseLayout>

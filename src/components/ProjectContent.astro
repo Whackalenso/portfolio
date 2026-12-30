@@ -1,0 +1,674 @@
+---
+import ProjectLinks from "./ProjectLinks.astro";
+import type { ProjectLink } from "../lib/projects.ts";
+
+interface Props {
+  title: string;
+  subtitle?: string;
+  role?: string;
+  links?: ProjectLink[];
+}
+
+const { title, subtitle, role, links = [] } = Astro.props;
+const hasLinks = links.length > 0;
+---
+
+<section class:list={["project-content", { "project-content--has-links": hasLinks }]}>
+  <div class="project-content__inner">
+    <div class="project-content__main">
+      <header class="project-content__header">
+        <div class="project-content__title-row">
+          <h1 class="project-content__title">{title}</h1>
+          {hasLinks && <ProjectLinks links={links} variant="title" />}
+        </div>
+        {subtitle && <p class="project-content__subtitle">{subtitle}</p>}
+        {
+          role && (
+            <dl class="project-content__meta">
+              <div>
+                <dt>Role</dt>
+                <dd>{role}</dd>
+              </div>
+            </dl>
+          )
+        }
+      </header>
+
+      <article class="project-content__body">
+        <slot />
+      </article>
+    </div>
+
+    {hasLinks && <ProjectLinks links={links} variant="sidebar" />}
+  </div>
+</section>
+
+<style>
+  .project-content {
+    width: 100%;
+    padding-top: var(--project-blog-top-gap);
+    padding-bottom: var(--project-bottom-gap);
+    display: flex;
+    justify-content: var(--project-blog-justify);
+  }
+
+  .project-content__inner {
+    width: 100%;
+    /* Text column width matches the home page (--project-blog-max); the
+       sidebar extends the block to the right, so the overall inner is
+       wider than the home content. Header/meta span the whole block.
+       Padding is added to max-width because box-sizing: border-box is in
+       effect from the global reset. */
+    max-width: calc(
+      var(--project-blog-max) + var(--project-sidebar-gutter) +
+        var(--project-sidebar-width) *
+          max(1, var(--project-side-media-scale) * var(--project-side-media-item-max, 1)) +
+        2 * var(--project-blog-padding)
+    );
+    padding: 0 var(--project-blog-padding);
+    text-align: var(--project-blog-align);
+  }
+
+  .project-content--has-links .project-content__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--project-links-width);
+    column-gap: var(--project-links-gutter);
+    align-items: stretch;
+  }
+
+  :global(html[data-project-links-layout="title"])
+    .project-content--has-links
+    .project-content__inner {
+    display: block;
+  }
+
+  :global(html:not([data-project-links-layout="title"]))
+    .project-content--has-links
+    .project-content__inner {
+    max-width: calc(
+      var(--project-blog-max) + var(--project-sidebar-gutter) +
+        var(--project-sidebar-width) *
+          max(1, var(--project-side-media-scale) * var(--project-side-media-item-max, 1)) +
+        var(--project-links-gutter) + var(--project-links-width) +
+        2 * var(--project-blog-padding)
+    );
+  }
+
+  .project-content__main {
+    min-width: 0;
+  }
+
+  .project-content__header {
+    margin-bottom: var(--project-meta-gap);
+  }
+
+  .project-content__title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.85rem 1.1rem;
+  }
+
+  .project-content__title {
+    margin: 0;
+    font-family: var(--wordmark-font);
+    font-size: var(--project-title-size);
+    font-weight: var(--project-title-weight);
+    letter-spacing: var(--project-title-tracking);
+    line-height: 1.1;
+    color: var(--color-fg);
+  }
+
+  .project-content__subtitle {
+    margin: 0.75rem 0 0;
+    font-size: 1.125rem;
+    color: var(--color-muted);
+    line-height: 1.4;
+  }
+
+  .project-content__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-muted);
+  }
+
+  .project-content__meta div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .project-content__meta dt {
+    color: var(--color-muted);
+    opacity: 0.7;
+  }
+
+  .project-content__meta dd {
+    margin: 0;
+    color: var(--color-fg);
+  }
+
+  /* ---------- Body: two-column grid with sidebar for side-media ---------- */
+
+  .project-content__body {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 1fr)
+      calc(
+        var(--project-sidebar-width) *
+          max(1, var(--project-side-media-scale) * var(--project-side-media-item-max, 1))
+      );
+    column-gap: var(--project-sidebar-gutter);
+    row-gap: 0;
+    font-size: var(--project-body-size);
+    line-height: var(--project-body-leading);
+    color: var(--color-fg);
+  }
+
+  /* Every direct child defaults to the text column. */
+  .project-content__body > :global(*) {
+    grid-column: 1;
+    min-width: 0;
+  }
+
+  .project-content__body :global(p) {
+    margin: 0 0 1.25em;
+  }
+
+  .project-content__body :global(h2) {
+    font-family: var(--wordmark-font);
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin: 2.25em 0 0.75em;
+  }
+
+  .project-content__body :global(h3) {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 1.75em 0 0.5em;
+  }
+
+  .project-content__body :global(ul),
+  .project-content__body :global(ol) {
+    margin: 0 0 1.25em;
+    padding-left: 1.25em;
+  }
+
+  .project-content__body :global(li) {
+    margin: 0.25em 0;
+  }
+
+  .project-content__body :global(a) {
+    color: var(--color-fg);
+    border-bottom: 1px solid var(--color-muted);
+  }
+
+  .project-content__body :global(blockquote) {
+    margin: 1.5em 0;
+    padding-left: 1em;
+    border-left: 2px solid var(--color-card);
+    color: var(--color-muted);
+  }
+
+  /* Plain inline images (rehype plugin leaves these alone when the
+     markdown title is "inline"). Constrain width so a large asset doesn't
+     blow out the text column. */
+  .project-content__body :global(p img) {
+    display: inline-block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Per-item scale on inline images (`"inline 0.75"`). Unscaled inline
+     images keep their natural size. */
+  .project-content__body :global(p img[data-scale]) {
+    width: calc(100% * var(--side-media-item-scale, 1));
+  }
+
+  /* ---------- Side-media variants (emitted by rehype plugin) ---------- */
+
+  /* Sidebar column container. Each `side` variant figure is moved into
+     this container by the inline script and wrapped in an absolutely
+     positioned "range" that extends from its anchor paragraph's y-position
+     down to the next anchor's y-position (or the body's end). When sticky
+     is on, the figure itself is `position: sticky` inside its range, so:
+
+       - While scrolling through a range, the figure sticks at the top
+         of the viewport (minus --project-sidebar-top).
+       - When two anchors are close together their ranges are short / can
+         overlap vertically, so both figures are visible simultaneously
+         during the hand-off.
+       - When anchors are far apart (long paragraphs), the behavior is
+         identical to a single sticky figure.
+
+     When sticky is off (the default), figures sit at their anchor y and
+     scroll with the page. If two anchors are closer than the previous
+     figure's height, the later figure is pushed down so they stack with
+     `--project-side-stack-gap`. Overflowing figures still paint; the
+     slot is not grown, because stretching the grid would move the
+     anchors and feed back into the next layout pass.
+
+     The slot is spanned across every body row in JS (`1 / span N`).
+     `1 / -1` only reaches the last *explicit* row, and this grid has
+     none, so the slot would otherwise collapse to the first row. */
+  .project-content__body :global(.project-content__side-slot) {
+    grid-column: 2;
+    grid-row: 1 / span 9999;
+    position: relative;
+    margin: 0;
+    min-height: 1px; /* ensure the cell has intrinsic height before JS sizes ranges */
+  }
+
+  /* One wrapper per side-media figure, absolutely positioned at the
+     figure's anchor y inside the sidebar container. Width fills the
+     sidebar; height is set by JS (= distance to next anchor). */
+  .project-content__body :global(.project-content__side-range) {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0; /* JS sets --range-top */
+    top: var(--range-top, 0);
+    height: var(--range-height, auto);
+  }
+
+  /* Default: figures stay at their range top and scroll with the page.
+     Sticky is opted in from the project layout panel via
+     `html[data-project-side-media-sticky="on"]`. */
+  .project-content__body :global(.project-content__side-range > figure.side-media) {
+    position: relative;
+    top: auto;
+    margin: 0;
+    width: calc(
+      var(--project-sidebar-width) * var(--project-side-media-scale) *
+        var(--side-media-item-scale, 1)
+    );
+    max-width: 100%;
+  }
+
+  :global(html[data-project-side-media-sticky="on"])
+    .project-content__body
+    :global(.project-content__side-range > figure.side-media) {
+    position: sticky;
+    top: var(--project-sidebar-top);
+  }
+
+  /* Invisible marker left in column 1 at the authored position of each
+     side-media figure. Used by the script to measure anchor y so the
+     corresponding range wrapper can be placed in column 2. */
+  .project-content__body :global(.project-content__side-anchor) {
+    grid-column: 1;
+    height: 0;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+  }
+
+  /* `wide` and `bleed` remain in the normal flow — they aren't moved into
+     the sticky slot. */
+  .project-content__body :global(figure.side-media[data-variant="wide"]) {
+    grid-column: 1;
+    margin: 1.5em 0;
+    width: calc(100% * var(--side-media-item-scale, 1));
+  }
+
+  /* Full-bleed figures are shifted by script. The old `left: 50%` +
+     `-50vw` margins assumed the body was centered in the viewport; this
+     layout is left-aligned and narrower than the window, so that pair
+     pulled the image off the left edge. `--bleed-shift` is the measured
+     distance from the body to the viewport, and `--bleed-width` uses the
+     visible viewport so a scrollbar does not add horizontal overflow. */
+  .project-content__body :global(figure.side-media[data-variant="bleed"]) {
+    grid-column: 1 / -1;
+    width: var(--bleed-width, 100%);
+    max-width: none;
+    margin-left: var(--bleed-shift, 0px);
+    margin-right: 0;
+    margin-top: 2em;
+    margin-bottom: 2em;
+  }
+
+  .project-content__body :global(figure.side-media) {
+    --side-media-item-scale: 1;
+  }
+
+  .project-content__body :global(figure.side-media .side-media__media) {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    background: transparent;
+    border-radius: 2px;
+  }
+
+  .project-content__body :global(figure.side-media img),
+  .project-content__body :global(figure.side-media video) {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    background: transparent;
+  }
+
+  .project-content__body :global(figure.side-media .side-media__caption) {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--color-muted);
+    text-align: left;
+  }
+
+  /* Mute toggle on videos: bottom-left, shared page-wide state. */
+  .project-content__body :global(.side-media__mute) {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transition: background 120ms ease;
+    z-index: 2;
+  }
+
+  .project-content__body :global(.side-media__mute:hover) {
+    background: rgba(0, 0, 0, 0.75);
+  }
+
+  .project-content__body :global(.side-media__mute[hidden]) {
+    display: none;
+  }
+
+  .project-content__body :global(.side-media__mute-icon) {
+    display: inline-flex;
+    width: 14px;
+    height: 14px;
+  }
+
+  /* ---------- Responsive: collapse sidebar below a threshold ---------- */
+  @media (max-width: 900px) {
+    .project-content__inner,
+    .project-content--has-links .project-content__inner,
+    :global(html:not([data-project-links-layout="title"]))
+      .project-content--has-links
+      .project-content__inner {
+      /* Collapse back to home-width when the sidebar is hidden. */
+      max-width: var(--project-blog-max);
+      display: block;
+    }
+    .project-content__body {
+      grid-template-columns: minmax(0, 1fr);
+      column-gap: 0;
+    }
+    /* At narrow widths the sticky sidebar collapses: each figure is
+       popped out of its absolute range and shown inline at the position
+       of its anchor. The JS detects this via a media query and skips the
+       absolute positioning. */
+    .project-content__body :global(.project-content__side-slot) {
+      display: none;
+    }
+    .project-content__body :global(.project-content__side-anchor) {
+      display: block;
+    }
+    .project-content__body :global(.project-content__side-anchor > figure.side-media) {
+      margin: 1.5em 0;
+      width: calc(
+        100% * var(--project-side-media-scale) * var(--side-media-item-scale, 1)
+      );
+      max-width: 100%;
+    }
+  }
+</style>
+
+<script>
+  /**
+   * Multi-figure sidebar behavior ("Model A").
+   *
+   * Each `side` variant figure is extracted from body flow and placed
+   * in column 2, wrapped in an absolutely positioned "range".
+   *
+   * Sticky on: the range extends from the figure's anchor paragraph
+   * down to the next anchor paragraph (or the end of the body). The
+   * figure inside each range is `position: sticky`, so:
+   *
+   *   - Reading through a long paragraph: the figure sticks at the top
+   *     of the viewport for the whole paragraph.
+   *   - Two anchors close together: as the first figure's range scrolls
+   *     out, the next range scrolls in simultaneously — both figures
+   *     are briefly visible, the first near the bottom of the viewport
+   *     and the second at the top. Browser sticky handles the hand-off.
+   *
+   * Sticky off: each figure sits at its anchor y and scrolls with the
+   * page. Later figures are pushed down if they would overlap the
+   * previous one, using `--project-side-stack-gap`.
+   *
+   * Steps:
+   *   1. Replace every side figure with an invisible anchor marker in
+   *      column 1. Keep the figure reference.
+   *   2. Create one sidebar slot (column 2, spanning all grid rows).
+   *   3. For each figure, create a range wrapper inside the slot and
+   *      place the figure in it. Size/position ranges from anchors.
+   *   4. Recompute positions on resize / content reflow / sticky toggle.
+   *
+   * Figures are moved (not cloned) so video play state is preserved.
+   */
+  type Entry = {
+    anchor: HTMLElement;
+    figure: HTMLElement;
+    range: HTMLElement;
+  };
+
+  function wireSidebar(body: HTMLElement): void {
+    if (body.dataset.sideSlotReady === "1") return;
+
+    const figures = Array.from(
+      body.querySelectorAll<HTMLElement>(
+        ':scope > figure.side-media[data-variant="side"]',
+      ),
+    );
+    if (figures.length === 0) {
+      document.documentElement.style.setProperty(
+        "--project-side-media-item-max",
+        "1",
+      );
+      body.dataset.sideSlotReady = "1";
+      return;
+    }
+
+    // 1. Anchor markers in place of each figure.
+    const entries: Entry[] = figures.map((figure) => {
+      const anchor = document.createElement("div");
+      anchor.className = "project-content__side-anchor";
+      anchor.setAttribute("aria-hidden", "true");
+      figure.parentNode!.insertBefore(anchor, figure);
+      figure.remove();
+      return {
+        anchor,
+        figure,
+        range: null as unknown as HTMLElement,
+      };
+    });
+
+    // 2. Sidebar slot spans every grid row of the body (grid-row: 1 / -1).
+    const slot = document.createElement("div");
+    slot.className = "project-content__side-slot";
+    body.appendChild(slot);
+    // Span every implicit row so the slot is as tall as the text column.
+    slot.style.gridRow = `1 / span ${body.children.length}`;
+
+    // 3. One absolutely positioned range per figure; figure is sticky inside.
+    for (const e of entries) {
+      e.range = document.createElement("div");
+      e.range.className = "project-content__side-range";
+      e.range.appendChild(e.figure);
+      slot.appendChild(e.range);
+    }
+
+    function stackGapPx(): number {
+      const raw = getComputedStyle(document.documentElement)
+        .getPropertyValue("--project-side-stack-gap")
+        .trim();
+      const n = parseFloat(raw);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function stickyOn(): boolean {
+      return document.documentElement.dataset.projectSideMediaSticky === "on";
+    }
+
+    /** Grow the sidebar column when a side figure is scaled above 1. */
+    function syncItemScaleMax(): void {
+      let max = 1;
+      for (const { figure } of entries) {
+        const n = parseFloat(figure.dataset.scale ?? "");
+        if (Number.isFinite(n) && n > max) max = n;
+      }
+      document.documentElement.style.setProperty(
+        "--project-side-media-item-max",
+        String(max),
+      );
+    }
+
+    function layout(): void {
+      const slotRect = slot.getBoundingClientRect();
+      const slotTop = slotRect.top + window.scrollY;
+      const gap = stackGapPx();
+      const sticky = stickyOn();
+
+      if (!sticky) {
+        // Scroll with the page: each figure sits at its anchor, pushed
+        // down only when it would overlap the previous figure.
+        let minTop = 0;
+        for (let i = 0; i < entries.length; i++) {
+          const { anchor, figure, range } = entries[i];
+          const anchorTop = anchor.getBoundingClientRect().top + window.scrollY;
+          const top = Math.max(minTop, Math.max(0, anchorTop - slotTop));
+          const height = figure.offsetHeight;
+          range.style.setProperty("--range-top", `${top}px`);
+          range.style.setProperty("--range-height", `${height}px`);
+          minTop = top + height + (i + 1 < entries.length ? gap : 0);
+        }
+        return;
+      }
+
+      const bodyBottom = body.getBoundingClientRect().bottom + window.scrollY;
+
+      for (let i = 0; i < entries.length; i++) {
+        const { anchor, range } = entries[i];
+        const anchorTop = anchor.getBoundingClientRect().top + window.scrollY;
+        const nextTop =
+          i + 1 < entries.length
+            ? entries[i + 1].anchor.getBoundingClientRect().top + window.scrollY
+            : bodyBottom;
+
+        const top = Math.max(0, anchorTop - slotTop);
+        // Leave `--project-side-stack-gap` between this range and the next
+        // so stacked sticky figures keep a controllable padding.
+        const gapAfter = i + 1 < entries.length ? gap : 0;
+        const height = Math.max(0, nextTop - anchorTop - gapAfter);
+        range.style.setProperty("--range-top", `${top}px`);
+        range.style.setProperty("--range-height", `${height}px`);
+      }
+    }
+
+    syncItemScaleMax();
+    layout();
+    // Recompute whenever the body reflows (fonts, images, resize, etc.).
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver(() => layout());
+      ro.observe(body);
+      for (const e of entries) ro.observe(e.figure);
+    }
+    // Control-panel sliders write CSS vars onto <html>; stack padding
+    // changes range heights without necessarily resizing a figure.
+    // The sticky toggle writes a data attribute, which also needs a
+    // relayout because range sizing differs between the two modes.
+    const styleObserver = new MutationObserver(() => layout());
+    styleObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["style", "data-project-side-media-sticky"],
+    });
+    window.addEventListener("resize", layout);
+    window.addEventListener("load", layout);
+
+    body.dataset.sideSlotReady = "1";
+  }
+
+  /**
+   * Align each bleed figure with the viewport.
+   *
+   * The body column is inset from the window and may be left- or
+   * center-aligned, so the shift is measured from the body's current
+   * left edge. Scale below 1 keeps the figure centered in the viewport.
+   */
+  function wireBleed(body: HTMLElement): void {
+    const figures = Array.from(
+      body.querySelectorAll<HTMLElement>(
+        ':scope > figure.side-media[data-variant="bleed"]',
+      ),
+    );
+    if (figures.length === 0) return;
+
+    function itemScale(figure: HTMLElement): number {
+      const raw =
+        figure.style.getPropertyValue("--side-media-item-scale") ||
+        figure.dataset.scale ||
+        "1";
+      const n = parseFloat(raw);
+      return Number.isFinite(n) && n > 0 ? n : 1;
+    }
+
+    function sync(): void {
+      const bodyLeft = body.getBoundingClientRect().left;
+      const viewport = document.documentElement.clientWidth;
+
+      for (const figure of figures) {
+        const width = viewport * itemScale(figure);
+        const shift = (viewport - width) / 2 - bodyLeft;
+        figure.style.setProperty("--bleed-width", `${width}px`);
+        figure.style.setProperty("--bleed-shift", `${shift}px`);
+      }
+    }
+
+    sync();
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver(() => sync());
+      ro.observe(body);
+      ro.observe(document.documentElement);
+    }
+    const styleObserver = new MutationObserver(() => sync());
+    styleObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["style", "data-project-links-layout"],
+    });
+    window.addEventListener("resize", sync);
+    window.addEventListener("load", sync);
+    for (const media of body.querySelectorAll<HTMLImageElement | HTMLVideoElement>(
+      "img, video",
+    )) {
+      media.addEventListener("load", sync);
+      media.addEventListener("loadeddata", sync);
+    }
+  }
+
+  for (const body of document.querySelectorAll<HTMLElement>(
+    ".project-content__body",
+  )) {
+    wireSidebar(body);
+    wireBleed(body);
+  }
+</script>

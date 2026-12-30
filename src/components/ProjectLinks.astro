@@ -1,0 +1,220 @@
+---
+import type { ProjectLink } from "../lib/projects.ts";
+
+interface Props {
+  links: ProjectLink[];
+  variant: "sidebar" | "title";
+}
+
+const { links, variant } = Astro.props;
+
+const external = links.find((link) => link.kind === "external");
+const others = links.filter((link) => link.kind !== "external");
+
+function iconPath(kind: string): string {
+  switch (kind) {
+    case "github":
+      return "M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.87-.01-1.71-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.34 1.9-1.32 2.74-1.05 2.74-1.05.55 1.4.2 2.44.1 2.7.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9 0 1.38-.01 2.49-.01 2.83 0 .27.18.6.69.49A10.05 10.05 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z";
+    case "youtube":
+      return "M23 12.2s0-3.2-.4-4.7c-.2-.9-.9-1.6-1.8-1.8C18.5 5.2 12 5.2 12 5.2s-6.5 0-8.8.5c-.9.2-1.6.9-1.8 1.8C1 9 1 12.2 1 12.2s0 3.2.4 4.7c.2.9.9 1.6 1.8 1.8 2.3.5 8.8.5 8.8.5s6.5 0 8.8-.5c.9-.2 1.6-.9 1.8-1.8.4-1.5.4-4.7.4-4.7ZM9.8 15.5v-6.6l6.2 3.3-6.2 3.3Z";
+    case "hackaday":
+      return "M4 4h3.2v6.1L12 4h3.8l-5.4 7.1L16.2 20H12.3L8.6 13.7 7.2 15.5V20H4V4Zm13.2 0H20v16h-2.8V4Z";
+    default:
+      return "M14 5h5v5h-2V8.41l-7.3 7.3-1.4-1.42 7.29-7.29H14V5ZM5 7h6v2H7v8h8v-4h2v6H5V7Z";
+  }
+}
+---
+
+{
+  links.length > 0 && variant === "title" && (
+    <div class="project-links project-links--title">
+      {external && (
+        <a
+          class="project-links__external"
+          href={external.href}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {external.label}
+        </a>
+      )}
+      {others.length > 0 && (
+        <ul class="project-links__icons">
+          {others.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={link.kind}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d={iconPath(link.kind)} />
+                </svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  )
+}
+
+{
+  links.length > 0 && variant === "sidebar" && (
+    <aside class="project-links project-links--sidebar" aria-label="Project links">
+      <div class="project-links__sticky">
+        <p class="project-links__heading">links</p>
+        <ul class="project-links__list">
+          {links.map((link) => (
+            <li>
+              <a href={link.href} target="_blank" rel="noreferrer">
+                <svg class="project-links__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d={iconPath(link.kind)} />
+                </svg>
+                <span class="project-links__label">{link.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </aside>
+  )
+}
+
+<style>
+  .project-links a {
+    color: var(--color-fg);
+    text-decoration: none;
+  }
+
+  .project-links a:hover {
+    color: var(--color-muted);
+  }
+
+  /* ----- Title row: external URL + icon links ----- */
+  .project-links--title {
+    display: none;
+    align-items: center;
+    gap: 0.85rem;
+    min-width: 0;
+  }
+
+  .project-links__external {
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+    border-bottom: 1px solid var(--color-muted);
+    line-height: 1.2;
+  }
+
+  .project-links__icons {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .project-links__icons a {
+    display: inline-flex;
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .project-links__icons svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* ----- Sticky right column ----- */
+  .project-links--sidebar {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    width: var(--project-links-width);
+    min-width: 0;
+    align-self: stretch;
+  }
+
+  .project-links__sticky {
+    position: sticky;
+    top: var(--project-links-top);
+    display: flex;
+    flex-direction: column;
+    align-items: var(--project-links-align-items);
+    text-align: var(--project-links-align);
+    gap: 0.75rem;
+  }
+
+  .project-links__heading {
+    margin: 0;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .project-links__list {
+    display: flex;
+    flex-direction: column;
+    align-items: var(--project-links-align-items);
+    gap: var(--project-links-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    width: 100%;
+  }
+
+  .project-links__list a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+    line-height: 1.3;
+    max-width: 100%;
+  }
+
+  .project-links__icon {
+    width: 0.95rem;
+    height: 0.95rem;
+    flex: 0 0 auto;
+  }
+
+  .project-links__label {
+    overflow-wrap: anywhere;
+  }
+
+  :global(html[data-project-links-layout="title"]) .project-links--title {
+    display: flex;
+  }
+
+  :global(html[data-project-links-layout="title"]) .project-links--sidebar {
+    display: none;
+  }
+
+  :global(html[data-project-links-header="hide"]) .project-links__heading {
+    display: none;
+  }
+
+  :global(html[data-project-links-icons="text"]) .project-links--sidebar .project-links__icon {
+    display: none;
+  }
+
+  :global(html[data-project-links-icons="only"]) .project-links--sidebar .project-links__label {
+    display: none;
+  }
+
+  :global(html:not([data-project-links-layout])) .project-links--sidebar {
+    display: block;
+  }
+
+  @media (max-width: 900px) {
+    .project-links--sidebar {
+      display: none !important;
+    }
+
+    .project-links--title {
+      display: flex !important;
+    }
+  }
+</style>
